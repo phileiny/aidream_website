@@ -60,3 +60,19 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # 部署完通知 IndexNow（Bing 等搜尋引擎），讓更新過的頁面不用等爬蟲自己發現。
+  # 12-09：婚禮頁 11-30 改完，Bing 到 12-07 才抓到。金鑰是公開的（public/3a2b87d4bee760153cf4c1f984d72363.txt），不是機密。
+  indexnow:
+    name: Notify IndexNow
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Submit sitemap URLs
+        run: |
+          urls=$(grep -o '<loc>[^<]*</loc>' public/sitemap.xml | sed -e 's/<loc>/"/' -e 's/<\/loc>/"/' | paste -sd, -)
+          curl -sS -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            -d "{\"host\":\"aidream.com.tw\",\"key\":\"3a2b87d4bee760153cf4c1f984d72363\",\"keyLocation\":\"https://aidream.com.tw/3a2b87d4bee760153cf4c1f984d72363.txt\",\"urlList\":[$urls]}"
