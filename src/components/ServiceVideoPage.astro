@@ -33,6 +33,26 @@ const icons: Record<string, string> = {
 
 const works = [
   {
+    kind: 'AI 婚禮影片',
+    title: '三生嫁衣',
+    subtitle: 'Richard & Jackie 的三生三世',
+    body: '三輩子，每一世她都嫁給同一個人。原創故事、原創主題曲。',
+    facts: [['三世', '每一世的妝造，都是同一張臉'], ['原創主題曲', '〈三生嫁衣〉，照故事寫詞'], ['1 分 38 秒', '一個完整的故事']],
+    links: [['看《三生嫁衣》', '/services/wedding/#film']],
+    pics: [['ss_gate.jpg', '《三生嫁衣》：白紗與西裝的新人站在古城門前，白鴿飛起'], ['ss_white.jpg', '《三生嫁衣》：白紗下的她笑了']],
+    tall: false,
+  },
+  {
+    kind: '原創 MV',
+    title: '〈筆蓋〉',
+    subtitle: '《矽谷之戀》原創 MV',
+    body: '「每個人都在尋找最適合自己的筆蓋。」一首歌，講 Richard 和 Jackie 的故事。',
+    facts: [['3 分 53 秒', '橫式 16:9'], ['原創歌曲', '詞：JD，照小說的故事寫'], ['同一張臉', '角色和影集第一集一致']],
+    links: [['看 MV', 'https://www.youtube.com/watch?v=bwoZ5Rhk-Og']],
+    pics: [['mv_bigai.jpg', '〈筆蓋〉MV：兩人坐在海邊長椅上看夕陽']],
+    tall: false,
+  },
+  {
     kind: '搬家公司',
     title: '搬家公司',
     subtitle: '《搬家不用打仗》',
@@ -40,16 +60,6 @@ const works = [
     facts: [['10 個', '固定角色，老闆照本人做'], ['11 項', '服務，一項一個畫面'], ['4 天', '照客戶 6 條意見交新版']],
     links: [['劇情版', 'https://youtube.com/shorts/jQCWOH7mh1U'], ['30 秒服務版', 'https://youtube.com/shorts/BLnlpNoc34s']],
     pics: [['laifu_gun.jpg', '搬家公司：客人的爸爸端著槍，搬家像打仗'], ['laifu_door.jpg', '搬家公司：搬完家的第一頓晚餐']],
-    tall: true,
-  },
-  {
-    kind: '拉麵店',
-    title: '拉麵店',
-    subtitle: '《木柵順便傳說》',
-    body: '一集一個木柵傳說，每一集都「順便」經過這家店。',
-    facts: [['老闆', '親自入鏡，店和菜單都是真的'], ['在地', '寫給木柵人看'], ['系列', '角色可以一直用']],
-    links: [['第一集　動物園逃脫事件', 'https://youtube.com/shorts/yP1UiVHHL4w'], ['第二集　呂洞賓分手傳說', 'https://youtube.com/shorts/sVD3FFuUbfc']],
-    pics: [['mz_panda.jpg', '木柵順便傳說第一集：一隻熊貓走在木柵街上'], ['mz_temple.jpg', '木柵順便傳說第二集：情侶拜月老']],
     tall: true,
   },
   {
@@ -63,6 +73,16 @@ const works = [
     tall: false,
   },
   {
+    kind: '品牌故事',
+    title: 'Migato',
+    subtitle: '《Migato 的轉動之輪》',
+    body: '產品還沒上市，先讓人認識它是誰、為什麼存在。',
+    facts: [['起源故事', '妮可寫、妮可配音'], ['先有 IP', '角色、世界觀、聲音一次定好'], ['直屏', '發在 Shorts']],
+    links: [['起源故事', 'https://youtube.com/shorts/j5kpw6pp20M']],
+    pics: [['migato_a.jpg', 'Migato 的轉動之輪：米果'], ['migato_b.jpg', 'Migato 的轉動之輪：愚者牌']],
+    tall: true,
+  },
+  {
     kind: 'AI 短劇',
     title: '矽谷之戀',
     subtitle: '十集橫屏網路劇',
@@ -73,27 +93,38 @@ const works = [
     tall: false,
   },
   {
-    kind: '品牌故事',
-    title: 'Migato',
-    subtitle: '《Migato 的轉動之輪》',
-    body: '產品還沒上市，先讓人認識它是誰、為什麼存在。',
-    facts: [['起源故事', '妮可寫、妮可配音'], ['先有 IP', '角色、世界觀、聲音一次定好'], ['直屏', '發在 Shorts']],
-    links: [['起源故事', 'https://youtube.com/shorts/j5kpw6pp20M']],
-    pics: [['migato_a.jpg', 'Migato 的轉動之輪：米果'], ['migato_b.jpg', 'Migato 的轉動之輪：愚者牌']],
+    kind: '拉麵店',
+    title: '拉麵店',
+    subtitle: '《木柵順便傳說》',
+    body: '一集一個木柵傳說，每一集都「順便」經過這家店。',
+    facts: [['老闆', '親自入鏡，店和菜單都是真的'], ['在地', '寫給木柵人看'], ['系列', '角色可以一直用']],
+    links: [['第一集　動物園逃脫事件', 'https://youtube.com/shorts/yP1UiVHHL4w'], ['第二集　呂洞賓分手傳說', 'https://youtube.com/shorts/sVD3FFuUbfc']],
+    pics: [['mz_panda.jpg', '木柵順便傳說第一集：一隻熊貓走在木柵街上'], ['mz_temple.jpg', '木柵順便傳說第二集：情侶拜月老']],
+    tall: true,
+  },
+  {
+    kind: '原創短片',
+    title: '琦琦的幽靈嗅',
+    subtitle: '靈體背後的故事',
+    body: '我們最早的作品，從這支開始學怎麼用 AI 講故事。',
+    facts: [['EP1–3', '三集合成一支'], ['直屏', '發在 Shorts']],
+    links: [['看影片', 'https://youtube.com/shorts/EfvSNd2RJ0w']],
+    pics: [['qiqi_ghost.jpg', '琦琦的幽靈嗅']],
     tall: true,
   },
 ];
 
 const wall = [
   ['ss_white.jpg', '三生嫁衣｜Richard & Jackie 的三生三世', '/services/wedding/#film'],
-  ['sv_jackie.jpg', '矽谷之戀　第一集', 'https://www.youtube.com/watch?v=ynHWBzB9UjE'],
+  ['mv_bigai.jpg', '筆蓋｜《矽谷之戀》原創 MV', 'https://www.youtube.com/watch?v=bwoZ5Rhk-Og'],
+  ['laifu_kitchen.jpg', '搬家公司｜「我搬家……是逃難。」', 'https://youtube.com/shorts/jQCWOH7mh1U'],
   ['xz_title.jpg', '星智見聞｜手機為什麼又變貴？', 'https://youtu.be/uiHndI-6luo'],
+  ['migato_a.jpg', '《Migato 的轉動之輪》', 'https://youtube.com/shorts/j5kpw6pp20M'],
+  ['sv_jackie.jpg', '矽谷之戀　第一集', 'https://www.youtube.com/watch?v=ynHWBzB9UjE'],
+  ['mz_panda.jpg', '木柵順便傳說 #1 動物園逃脫事件', 'https://youtube.com/shorts/yP1UiVHHL4w'],
+  ['qiqi_ghost.jpg', '琦琦的幽靈嗅｜靈體背後的故事 EP1-3', 'https://youtube.com/shorts/EfvSNd2RJ0w'],
   ['zm_title.jpg', '曾鳴談 AI 的下一步', 'https://www.youtube.com/watch?v=O4kO8VUCLkk'],
   ['robot_dance.jpg', '教機器人跳閃身步，結果它…', 'https://youtube.com/shorts/c51DKB8a3kQ'],
-  ['laifu_kitchen.jpg', '搬家公司｜「我搬家……是逃難。」', 'https://youtube.com/shorts/jQCWOH7mh1U'],
-  ['mz_panda.jpg', '木柵順便傳說 #1 動物園逃脫事件', 'https://youtube.com/shorts/yP1UiVHHL4w'],
-  ['migato_a.jpg', '《Migato 的轉動之輪》', 'https://youtube.com/shorts/j5kpw6pp20M'],
-  ['qiqi_ghost.jpg', '琦琦的幽靈嗅｜靈體背後的故事 EP1-3', 'https://youtube.com/shorts/EfvSNd2RJ0w'],
 ];
 
 const reasons = [
@@ -192,12 +223,12 @@ const arrow = 'M5 12h14M13 6l6 6-6 6';
     </div>
   </section>
 
-  <!-- 作品 01–05 -->
+  <!-- 作品 01–08（順序 Ray 12-17 定） -->
   <div id="works" class="scroll-mt-20">
     {works.map((w, i) => (
       <section class={`py-16 md:py-20 ${i % 2 === 0 ? 'bg-bg-secondary' : 'bg-bg-primary'}`}>
         <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10 md:gap-16 items-center">
-          <div class={`grid gap-3 ${w.tall ? 'grid-cols-2' : 'grid-cols-1'} ${i % 2 === 1 ? 'md:order-2' : ''}`}>
+          <div class={`grid gap-3 ${w.tall && w.pics.length > 1 ? 'grid-cols-2' : 'grid-cols-1'} ${w.tall && w.pics.length === 1 ? 'max-w-xs mx-auto w-full' : ''} ${i % 2 === 1 ? 'md:order-2' : ''}`}>
             {w.pics.map(([src, alt]) => (
               <img src={`/images/works/${src}`} alt={alt} loading="lazy" class={`w-full rounded-xl object-cover shadow-md ${w.tall ? 'aspect-[9/16]' : 'aspect-video'}`} />
             ))}
@@ -232,11 +263,11 @@ const arrow = 'M5 12h14M13 6l6 6-6 6';
   <section class="py-16 md:py-24 bg-bg-secondary">
     <div class="max-w-6xl mx-auto px-4">
       <p class="kicker">作品　一覽</p>
-      <h2 class="text-3xl md:text-4xl font-bold mb-10 text-text-primary">九支，畫面全部由 AI 生成</h2>
+      <h2 class="text-3xl md:text-4xl font-bold mb-10 text-text-primary">十支，畫面全部由 AI 生成</h2>
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
         {wall.map(([src, title, url]) => (
           <a href={url} target="_blank" rel="noopener" class="group block rounded-xl overflow-hidden bg-bg-primary border border-border hover:shadow-lg transition-shadow">
-            <div class="aspect-[4/3] overflow-hidden"><img src={`/images/works/${src}`} alt={title} loading="lazy" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" /></div>
+            <div class="aspect-[4/3] overflow-hidden"><img src={`/images/works/${src}`} alt={title} loading="lazy" class={`w-full h-full object-cover ${src === 'mv_bigai.jpg' ? 'object-left' : ''} transition-transform duration-300 group-hover:scale-105`} /></div>
             <p class="p-4 text-base md:text-lg font-semibold leading-snug text-text-primary">{title}</p>
           </a>
         ))}
