@@ -55,7 +55,7 @@ const lineUrl = 'https://line.me/ti/p/vnlYIFBlYi';
         </div>
       </div>
       <p class="mt-5 gold-box p-6 rounded-2xl text-lg md:text-xl leading-[1.8] text-text-primary">
-        腳本確認後 <b class="text-primary">7 個工作天</b>交片。<b class="text-primary">長期合作另有專案價。</b>
+        {s.delivery ?? <Fragment>腳本確認後 <b class="text-primary">7 個工作天</b>交片。</Fragment>}<b class="text-primary">長期合作另有專案價。</b>
       </p>
     </div>
   </section>
@@ -115,9 +115,9 @@ const lineUrl = 'https://line.me/ti/p/vnlYIFBlYi';
           </a>
         ))}
         <a href="/services/wedding/" class="block p-6 rounded-2xl bg-bg-secondary border border-border hover:border-primary transition-colors">
-          <h3 class="text-xl font-bold text-text-primary">AI 婚禮影片</h3>
+          <h3 class="text-xl font-bold text-text-primary">婚禮故事片</h3>
           <p class="mt-2 text-2xl font-bold text-primary tabular-nums">NT$25,000<span class="text-lg ml-1">起</span></p>
-          <p class="mt-2 text-lg leading-[1.7] text-text-primary">婚禮故事片 1 分半，含一首原創主題曲。</p>
+          <p class="mt-2 text-lg leading-[1.7] text-text-primary">1 分半，含一首原創主題曲。含稅價。</p>
         </a>
       </div>
       <p class="mt-8 text-lg md:text-xl text-text-primary"><a href="/services/video/" class="font-semibold text-primary hover:underline">回 AI 影片製作總覽 →</a></p>

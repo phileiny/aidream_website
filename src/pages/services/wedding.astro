@@ -19,6 +19,15 @@ const serviceLd = {
     priceSpecification: { '@type': 'PriceSpecification', minPrice: 25000, priceCurrency: 'TWD' },
   },
 };
+const crumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    ['首頁', 'https://aidream.com.tw/'],
+    ['AI 影片製作', 'https://aidream.com.tw/services/video/'],
+    ['婚禮故事片', url],
+  ].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
+};
 const videoLd = {
   '@context': 'https://schema.org',
   '@type': 'VideoObject',
@@ -39,6 +48,7 @@ const videoLd = {
 >
   <script type="application/ld+json" set:html={JSON.stringify(serviceLd)} />
   <script type="application/ld+json" set:html={JSON.stringify(videoLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(crumbLd)} />
   <Header />
   <ServiceWeddingPage />
   <Footer />

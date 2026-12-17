@@ -46,7 +46,7 @@ export const works: Work[] = [
     videos: [
       { id: 'bwoZ5Rhk-Og', name: '筆蓋｜矽谷之戀 MV', note: 'MV 全片', seconds: 233, uploaded: '2026-12-17', img: 'mv_bigai.jpg', tall: false },
     ],
-    service: { href: '/services/video/#price', label: '原創 MV 製作（3–4 分鐘，含一首原創歌）', price: 'NT$60,000 起' },
+    service: { href: '/services/mv/', label: '原創 MV 製作（3–4 分鐘，含一首原創歌）', price: 'NT$60,000 起' },
   },
   {
     slug: 'silicon-valley-love',
