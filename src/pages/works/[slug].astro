@@ -1,0 +1,55 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import WorkPage from '../../components/WorkPage.astro';
+import { works, iso } from '../../data/works';
+
+export function getStaticPaths() {
+  return works.map(work => ({ params: { slug: work.slug }, props: { work } }));
+}
+
+const { work } = Astro.props;
+const url = `https://aidream.com.tw/works/${work.slug}/`;
+const org = { '@type': 'Organization', name: '星智未來有限公司', url: 'https://aidream.com.tw/' };
+
+const videoLd = work.videos.map(v => ({
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: v.name,
+  description: `${work.title}${work.subtitle}｜${v.note}。${work.lead}`,
+  thumbnailUrl: `https://aidream.com.tw/images/works/${v.img}`,
+  uploadDate: v.uploaded,
+  duration: iso(v.seconds),
+  embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`,
+  url: `https://www.youtube.com/watch?v=${v.id}`,
+  publisher: org,
+}));
+const workLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: `${work.title}${work.subtitle}`,
+  genre: work.kind,
+  description: work.description,
+  url,
+  creator: org,
+};
+const crumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    ['首頁', 'https://aidream.com.tw/'],
+    ['作品', 'https://aidream.com.tw/works/'],
+    [`${work.title}${work.subtitle}`, url],
+  ].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
+};
+---
+
+<Layout title={work.pageTitle} description={work.description} image={`/images/works/${work.videos[0].img}`} type="video.other">
+  {videoLd.map(ld => <script type="application/ld+json" set:html={JSON.stringify(ld)} />)}
+  <script type="application/ld+json" set:html={JSON.stringify(workLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(crumbLd)} />
+  <Header />
+  <WorkPage work={work} />
+  <Footer />
+</Layout>

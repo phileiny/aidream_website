@@ -23,6 +23,13 @@ const serviceLd = {
       priceCurrency: 'TWD',
       valueAddedTaxIncluded: false,
     },
+  }))).concat([
+    ['原創 MV（3–4 分鐘，含一首原創歌）', 60000],
+    ['MV 製作（3–4 分鐘，自備歌曲）', 48000],
+  ].map(([name, minPrice]) => ({
+    '@type': 'Offer',
+    name,
+    priceSpecification: { '@type': 'PriceSpecification', minPrice, priceCurrency: 'TWD', valueAddedTaxIncluded: false },
   }))),
 };
 ---
