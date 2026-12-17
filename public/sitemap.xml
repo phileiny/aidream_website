@@ -14,19 +14,7 @@
   </url>
   <url>
     <loc>https://aidream.com.tw/services/video/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://aidream.com.tw/services/short-drama/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://aidream.com.tw/services/explainer/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -59,47 +47,5 @@
     <lastmod>2026-09-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://aidream.com.tw/works/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://aidream.com.tw/works/bigai-mv/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://aidream.com.tw/works/silicon-valley-love/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://aidream.com.tw/works/moving-company/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://aidream.com.tw/works/muzha-legends/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://aidream.com.tw/works/xingzhi-news/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://aidream.com.tw/works/migato/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
 </urlset>

@@ -1,6 +1,5 @@
 ---
 import LineCta from './LineCta.astro';
-import { videoServices, fmt } from '../data/videoServices';
 
 // 敘事照給 Nicole 的〈AI 故事行銷〉PDF；文字照 explain-ladder 第 1、2 層改寫（先講結論、一句一件事、流程和數字用圖）
 // 官網公開版：客戶名稱寫「搬家公司」「拉麵店」（Ray 10-26）；這頁同時取代原本的作品頁
@@ -36,7 +35,6 @@ const works = [
   {
     kind: '搬家公司',
     title: '搬家公司',
-    page: '/works/moving-company/',
     subtitle: '《搬家不用打仗》',
     body: '嚴陣以待的客人，遇到一家「您先休息就好」的搬家公司。',
     facts: [['10 個', '固定角色，老闆照本人做'], ['11 項', '服務，一項一個畫面'], ['4 天', '照客戶 6 條意見交新版']],
@@ -47,7 +45,6 @@ const works = [
   {
     kind: '拉麵店',
     title: '拉麵店',
-    page: '/works/muzha-legends/',
     subtitle: '《木柵順便傳說》',
     body: '一集一個木柵傳說，每一集都「順便」經過這家店。',
     facts: [['老闆', '親自入鏡，店和菜單都是真的'], ['在地', '寫給木柵人看'], ['系列', '角色可以一直用']],
@@ -58,7 +55,6 @@ const works = [
   {
     kind: '解說片',
     title: '星智見聞',
-    page: '/works/xingzhi-news/',
     subtitle: '每週 4 分鐘的 AI 新聞',
     body: '把一週的科技新聞講成一個故事。你的產品也可以這樣講。',
     facts: [['AI 主播', '同一張臉，每週出現'], ['圖解', '數字用畫面講'], ['兩種', '橫屏長片＋直屏短片']],
@@ -69,7 +65,6 @@ const works = [
   {
     kind: 'AI 短劇',
     title: '矽谷之戀',
-    page: '/works/silicon-valley-love/',
     subtitle: '十集橫屏網路劇',
     body: '改編自小說。我們拿來證明質感：臉要像、光要對、戲要有。',
     facts: [['15 個', '角色，每一顆鏡頭同一張臉'], ['11 分 56 秒', '第一集'], ['原聲', '角色自己講話，不是配音']],
@@ -80,7 +75,6 @@ const works = [
   {
     kind: '品牌故事',
     title: 'Migato',
-    page: '/works/migato/',
     subtitle: '《Migato 的轉動之輪》',
     body: '產品還沒上市，先讓人認識它是誰、為什麼存在。',
     facts: [['起源故事', '妮可寫、妮可配音'], ['先有 IP', '角色、世界觀、聲音一次定好'], ['直屏', '發在 Shorts']],
@@ -91,7 +85,6 @@ const works = [
 ];
 
 const wall = [
-  ['mv_bigai.jpg', '〈筆蓋〉｜矽谷之戀 MV', '/works/bigai-mv/'],
   ['ss_white.jpg', '三生嫁衣｜Richard & Jackie 的三生三世', '/services/wedding/#film'],
   ['sv_jackie.jpg', '矽谷之戀　第一集', 'https://www.youtube.com/watch?v=ynHWBzB9UjE'],
   ['xz_title.jpg', '星智見聞｜手機為什麼又變貴？', 'https://youtu.be/uiHndI-6luo'],
@@ -110,11 +103,6 @@ const reasons = [
   { title: '省事', body: '不用拍攝、不用演員，兩週內交片。' },
 ];
 
-// 價格卡讀共用資料（src/data/videoServices.ts），和各類型專頁同一份數字
-const prices = videoServices.flatMap(v => v.offers.filter(o => !o.from).map(o => ({ ...o, href: v.published ? `/services/${v.slug}/` : undefined, body: v.cardBody })));
-const cardTag = (href?: string) => (href ? 'a' : 'div');
-const adService = videoServices.find(v => v.slug === 'ad')!;
-
 const terms = [
   { title: '聊 30 分鐘', body: '不收費' },
   { title: '看劇本與報價', body: '你同意才開工' },
@@ -122,7 +110,7 @@ const terms = [
 ];
 
 const faqs = [
-  { q: 'AI 影片多少錢？', a: '1 分鐘短劇 NT$12,000、知識講解長片（3–4 分鐘）NT$20,000、講解短片（60 秒）NT$5,000、15 秒產品動態影片 NT$4,000、30 秒廣告 NT$25,000 起、原創 MV（3–4 分鐘，含一首原創歌）NT$60,000 起，都是未稅價。更長的片、系列劇另行報價；長期合作另有專案價。先聊 30 分鐘，不收費。' },
+  { q: 'AI 影片多少錢？', a: '依片長、場景數、角色數報價。先聊 30 分鐘，不收費。' },
   { q: '多久可以交片？', a: '腳本確認後 7 個工作天。從聊天到交片，兩週內。' },
   { q: '可以改幾次？', a: '交片後兩次免費修改，限字幕、配樂、剪輯節奏。改故事方向或腳本，另行報價。' },
   { q: '可以用我們的人、店、產品嗎？', a: '可以。人照本人做，場景照實景做，產品照實品做。' },
@@ -234,7 +222,6 @@ const arrow = 'M5 12h14M13 6l6 6-6 6';
                 </a>
               ))}
             </div>
-            <p class="mt-5 text-lg"><a href={w.page} class="font-semibold text-primary hover:underline">這個作品的介紹 →</a></p>
           </div>
         </div>
       </section>
@@ -245,7 +232,7 @@ const arrow = 'M5 12h14M13 6l6 6-6 6';
   <section class="py-16 md:py-24 bg-bg-secondary">
     <div class="max-w-6xl mx-auto px-4">
       <p class="kicker">作品　一覽</p>
-      <h2 class="text-3xl md:text-4xl font-bold mb-10 text-text-primary">十支，畫面全部由 AI 生成</h2>
+      <h2 class="text-3xl md:text-4xl font-bold mb-10 text-text-primary">九支，畫面全部由 AI 生成</h2>
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
         {wall.map(([src, title, url]) => (
           <a href={url} target="_blank" rel="noopener" class="group block rounded-xl overflow-hidden bg-bg-primary border border-border hover:shadow-lg transition-shadow">
@@ -274,58 +261,15 @@ const arrow = 'M5 12h14M13 6l6 6-6 6';
     </div>
   </section>
 
-  <!-- 04 價格 -->
-  <section id="price" class="py-16 md:py-24 bg-bg-secondary scroll-mt-20">
-    <div class="max-w-6xl mx-auto px-4">
-      <p class="kicker text-center">04　價格</p>
-      <h2 class="text-3xl md:text-4xl font-bold text-center text-text-primary">AI 影片製作費用，寫清楚再開工</h2>
-      <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {prices.map(p => {
-          const Tag = cardTag(p.href);
-          return (
-            <Tag href={p.href} class={`block p-7 rounded-2xl bg-bg-primary border border-border ${p.href ? 'hover:border-primary transition-colors' : ''}`}>
-              <h3 class="text-2xl font-bold text-text-primary">{p.name}</h3>
-              <p class="mt-1 text-base font-semibold text-primary-dark dark:text-gold">{p.spec}</p>
-              <p class="mt-4 text-3xl md:text-4xl font-bold text-primary tabular-nums">{fmt(p.price)}</p>
-              <p class="mt-4 text-lg leading-[1.7] text-text-primary">{p.body}</p>
-              {p.href && <p class="mt-4 text-lg font-semibold text-primary">看規格和範例 →</p>}
-            </Tag>
-          );
-        })}
-      </div>
-      <div class="mt-5 p-7 md:p-8 rounded-2xl bg-bg-primary border-2 border-primary md:flex md:items-center md:justify-between md:gap-8">
-        <div>
-          <p class="text-base font-semibold tracking-wider text-primary-dark dark:text-gold">廣告</p>
-          <h3 class="mt-1 text-2xl font-bold text-text-primary">{adService.offers[0].name}</h3>
-          <p class="mt-2 text-lg leading-[1.7] text-text-primary">{adService.cardBody}</p>
-        </div>
-        <p class="mt-4 md:mt-0 text-3xl md:text-4xl font-bold text-primary tabular-nums flex-shrink-0">{fmt(adService.offers[0].price)}<span class="text-xl ml-1">起</span></p>
-      </div>
-      <!-- MV：Ray 12-17 定 60,000 起（含原創歌）、自備歌曲 48,000 起，未稅 -->
-      <a href="/works/bigai-mv/" class="mt-5 block p-7 md:p-8 rounded-2xl bg-bg-primary border border-border hover:border-primary transition-colors md:flex md:items-center md:justify-between md:gap-8">
-        <div>
-          <p class="text-base font-semibold tracking-wider text-primary-dark dark:text-gold">MV</p>
-          <h3 class="mt-1 text-2xl font-bold text-text-primary">原創 MV（3–4 分鐘，含一首原創歌）</h3>
-          <p class="mt-2 text-lg leading-[1.7] text-text-primary">一個故事、兩到三個主要角色。自備歌曲 NT$48,000 起。<span class="ml-2 font-semibold text-primary">看作品〈筆蓋〉→</span></p>
-        </div>
-        <p class="mt-4 md:mt-0 text-3xl md:text-4xl font-bold text-primary tabular-nums flex-shrink-0">NT$60,000<span class="text-xl ml-1">起</span></p>
-      </a>
-      <p class="mt-8 gold-box p-6 rounded-2xl text-lg md:text-xl leading-[1.8] text-text-primary">
-        以上都是<b class="text-primary">未稅價</b>，每支含兩次修改，腳本確認後 7 個工作天交片。<br />
-        更長的片、系列劇另行報價。<b class="text-primary">長期合作另有專案價。</b>
-      </p>
-    </div>
-  </section>
-
-  <!-- 05 合作方式 -->
-  <section class="py-16 md:py-24 bg-bg-primary">
+  <!-- 04 合作方式 -->
+  <section class="py-16 md:py-24 bg-bg-secondary">
     <div class="max-w-5xl mx-auto px-4 text-center">
-      <p class="kicker">05　合作方式</p>
-      <h2 class="text-3xl md:text-4xl font-bold text-text-primary">三步開始，你同意才開工</h2>
+      <p class="kicker">04　合作方式</p>
+      <h2 class="text-3xl md:text-4xl font-bold text-text-primary">三步開始，依需求報價</h2>
       <ol class="mt-10 flex flex-col md:flex-row items-stretch md:items-center justify-center gap-3 md:gap-4">
         {terms.map((t, i) => (
           <Fragment>
-            <li class="flex-1 p-6 rounded-2xl bg-bg-secondary border border-border">
+            <li class="flex-1 p-6 rounded-2xl bg-bg-primary border border-border">
               <p class="text-base font-semibold text-primary-dark dark:text-gold">第 {i + 1} 步</p>
               <h3 class="mt-1 text-2xl font-bold text-text-primary">{t.title}</h3>
               <p class="mt-1 text-lg text-text-primary">{t.body}</p>
@@ -340,11 +284,11 @@ const arrow = 'M5 12h14M13 6l6 6-6 6';
         <b class="text-primary">第一支拍什麼？</b>你最常被問的那個問題，或最想讓人記住的那件事。
       </p>
       <div class="mt-6 grid md:grid-cols-2 gap-5 text-left">
-        <div class="p-6 rounded-2xl bg-bg-secondary border border-border">
+        <div class="p-6 rounded-2xl bg-bg-primary border border-border">
           <h3 class="text-2xl font-bold text-text-primary">每月固定產出</h3>
-          <p class="mt-2 text-lg leading-[1.7] text-text-primary">每月固定幾支，角色和風格延續。長期合作另有專案價。</p>
+          <p class="mt-2 text-lg leading-[1.7] text-text-primary">每月固定幾支，角色和風格延續。</p>
         </div>
-        <div class="p-6 rounded-2xl bg-bg-secondary border border-border">
+        <div class="p-6 rounded-2xl bg-bg-primary border border-border">
           <h3 class="text-2xl font-bold text-text-primary">給行銷公司</h3>
           <p class="mt-2 text-lg leading-[1.7] text-text-primary">你接案，我們製作。可用你的品牌保密交付。</p>
         </div>
@@ -353,7 +297,7 @@ const arrow = 'M5 12h14M13 6l6 6-6 6';
   </section>
 
   <!-- 常見問題 -->
-  <section class="py-16 md:py-24 bg-bg-secondary">
+  <section class="py-16 md:py-24 bg-bg-primary">
     <div class="max-w-3xl mx-auto px-4">
       <h2 class="text-3xl md:text-4xl font-bold mb-10 text-text-primary text-center">常見問題</h2>
       <div class="divide-y divide-border border-y border-border">

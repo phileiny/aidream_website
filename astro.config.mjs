@@ -18,8 +18,9 @@ export default defineConfig({
     '/en/products': '/products/migato/',
     '/en/products/contrax': '/',
     '/en/products/migato': '/products/migato/',
-    // 作品頁 2026-10 併進 AI 影片製作頁；2026-12-17 重新開 /works/（一個作品一頁）
-    '/en/works': '/works/',
+    '/en/works': '/services/video/',
+    // 作品頁 2026-10 併進 AI 影片製作頁
+    '/works': '/services/video/',
     '/en/about': '/about/',
     '/en/contact': '/contact/',
   },
