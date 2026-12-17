@@ -1,5 +1,6 @@
 ---
 import LineCta from './LineCta.astro';
+import { videoServices, fmt } from '../data/videoServices';
 
 // 敘事照給 Nicole 的〈AI 故事行銷〉PDF；文字照 explain-ladder 第 1、2 層改寫（先講結論、一句一件事、流程和數字用圖）
 // 官網公開版：客戶名稱寫「搬家公司」「拉麵店」（Ray 10-26）；這頁同時取代原本的作品頁
@@ -103,6 +104,11 @@ const reasons = [
   { title: '省事', body: '不用拍攝、不用演員，兩週內交片。' },
 ];
 
+// 價格卡讀共用資料（src/data/videoServices.ts），和各類型專頁同一份數字
+const prices = videoServices.flatMap(v => v.offers.filter(o => !o.from).map(o => ({ ...o, href: v.published ? `/services/${v.slug}/` : undefined, body: v.cardBody })));
+const cardTag = (href?: string) => (href ? 'a' : 'div');
+const adService = videoServices.find(v => v.slug === 'ad')!;
+
 const terms = [
   { title: '聊 30 分鐘', body: '不收費' },
   { title: '看劇本與報價', body: '你同意才開工' },
@@ -110,7 +116,7 @@ const terms = [
 ];
 
 const faqs = [
-  { q: 'AI 影片多少錢？', a: '依片長、場景數、角色數報價。先聊 30 分鐘，不收費。' },
+  { q: 'AI 影片多少錢？', a: '1 分鐘短劇 NT$12,000、知識講解長片（3–4 分鐘）NT$20,000、講解短片（60 秒）NT$5,000、15 秒產品動態影片 NT$4,000、30 秒廣告 NT$25,000 起，都是未稅價。更長的片、系列劇另行報價；長期合作另有專案價。先聊 30 分鐘，不收費。' },
   { q: '多久可以交片？', a: '腳本確認後 7 個工作天。從聊天到交片，兩週內。' },
   { q: '可以改幾次？', a: '交片後兩次免費修改，限字幕、配樂、剪輯節奏。改故事方向或腳本，另行報價。' },
   { q: '可以用我們的人、店、產品嗎？', a: '可以。人照本人做，場景照實景做，產品照實品做。' },
@@ -261,15 +267,49 @@ const arrow = 'M5 12h14M13 6l6 6-6 6';
     </div>
   </section>
 
-  <!-- 04 合作方式 -->
-  <section class="py-16 md:py-24 bg-bg-secondary">
+  <!-- 04 價格 -->
+  <section id="price" class="py-16 md:py-24 bg-bg-secondary scroll-mt-20">
+    <div class="max-w-6xl mx-auto px-4">
+      <p class="kicker text-center">04　價格</p>
+      <h2 class="text-3xl md:text-4xl font-bold text-center text-text-primary">AI 影片製作費用，寫清楚再開工</h2>
+      <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {prices.map(p => {
+          const Tag = cardTag(p.href);
+          return (
+            <Tag href={p.href} class={`block p-7 rounded-2xl bg-bg-primary border border-border ${p.href ? 'hover:border-primary transition-colors' : ''}`}>
+              <h3 class="text-2xl font-bold text-text-primary">{p.name}</h3>
+              <p class="mt-1 text-base font-semibold text-primary-dark dark:text-gold">{p.spec}</p>
+              <p class="mt-4 text-3xl md:text-4xl font-bold text-primary tabular-nums">{fmt(p.price)}</p>
+              <p class="mt-4 text-lg leading-[1.7] text-text-primary">{p.body}</p>
+              {p.href && <p class="mt-4 text-lg font-semibold text-primary">看規格和範例 →</p>}
+            </Tag>
+          );
+        })}
+      </div>
+      <div class="mt-5 p-7 md:p-8 rounded-2xl bg-bg-primary border-2 border-primary md:flex md:items-center md:justify-between md:gap-8">
+        <div>
+          <p class="text-base font-semibold tracking-wider text-primary-dark dark:text-gold">廣告</p>
+          <h3 class="mt-1 text-2xl font-bold text-text-primary">{adService.offers[0].name}</h3>
+          <p class="mt-2 text-lg leading-[1.7] text-text-primary">{adService.cardBody}</p>
+        </div>
+        <p class="mt-4 md:mt-0 text-3xl md:text-4xl font-bold text-primary tabular-nums flex-shrink-0">{fmt(adService.offers[0].price)}<span class="text-xl ml-1">起</span></p>
+      </div>
+      <p class="mt-8 gold-box p-6 rounded-2xl text-lg md:text-xl leading-[1.8] text-text-primary">
+        以上都是<b class="text-primary">未稅價</b>，每支含兩次修改，腳本確認後 7 個工作天交片。<br />
+        更長的片、系列劇另行報價。<b class="text-primary">長期合作另有專案價。</b>
+      </p>
+    </div>
+  </section>
+
+  <!-- 05 合作方式 -->
+  <section class="py-16 md:py-24 bg-bg-primary">
     <div class="max-w-5xl mx-auto px-4 text-center">
-      <p class="kicker">04　合作方式</p>
-      <h2 class="text-3xl md:text-4xl font-bold text-text-primary">三步開始，依需求報價</h2>
+      <p class="kicker">05　合作方式</p>
+      <h2 class="text-3xl md:text-4xl font-bold text-text-primary">三步開始，你同意才開工</h2>
       <ol class="mt-10 flex flex-col md:flex-row items-stretch md:items-center justify-center gap-3 md:gap-4">
         {terms.map((t, i) => (
           <Fragment>
-            <li class="flex-1 p-6 rounded-2xl bg-bg-primary border border-border">
+            <li class="flex-1 p-6 rounded-2xl bg-bg-secondary border border-border">
               <p class="text-base font-semibold text-primary-dark dark:text-gold">第 {i + 1} 步</p>
               <h3 class="mt-1 text-2xl font-bold text-text-primary">{t.title}</h3>
               <p class="mt-1 text-lg text-text-primary">{t.body}</p>
@@ -284,11 +324,11 @@ const arrow = 'M5 12h14M13 6l6 6-6 6';
         <b class="text-primary">第一支拍什麼？</b>你最常被問的那個問題，或最想讓人記住的那件事。
       </p>
       <div class="mt-6 grid md:grid-cols-2 gap-5 text-left">
-        <div class="p-6 rounded-2xl bg-bg-primary border border-border">
+        <div class="p-6 rounded-2xl bg-bg-secondary border border-border">
           <h3 class="text-2xl font-bold text-text-primary">每月固定產出</h3>
-          <p class="mt-2 text-lg leading-[1.7] text-text-primary">每月固定幾支，角色和風格延續。</p>
+          <p class="mt-2 text-lg leading-[1.7] text-text-primary">每月固定幾支，角色和風格延續。長期合作另有專案價。</p>
         </div>
-        <div class="p-6 rounded-2xl bg-bg-primary border border-border">
+        <div class="p-6 rounded-2xl bg-bg-secondary border border-border">
           <h3 class="text-2xl font-bold text-text-primary">給行銷公司</h3>
           <p class="mt-2 text-lg leading-[1.7] text-text-primary">你接案，我們製作。可用你的品牌保密交付。</p>
         </div>
@@ -297,7 +337,7 @@ const arrow = 'M5 12h14M13 6l6 6-6 6';
   </section>
 
   <!-- 常見問題 -->
-  <section class="py-16 md:py-24 bg-bg-primary">
+  <section class="py-16 md:py-24 bg-bg-secondary">
     <div class="max-w-3xl mx-auto px-4">
       <h2 class="text-3xl md:text-4xl font-bold mb-10 text-text-primary text-center">常見問題</h2>
       <div class="divide-y divide-border border-y border-border">

@@ -1,0 +1,147 @@
+---
+import LineCta from './LineCta.astro';
+import { videoServices, fmt, type VideoService } from '../data/videoServices';
+
+// 一種影片一頁（12-17）：價格、規格、對得上的範例、不折疊的問答。資料在 src/data/videoServices.ts。
+interface Props { service: VideoService }
+const { service: s } = Astro.props;
+const others = videoServices.filter(o => o.slug !== s.slug && o.published);
+const dot = 'mt-3 w-2 h-2 rounded-full bg-primary flex-shrink-0';
+const lineUrl = 'https://line.me/ti/p/vnlYIFBlYi';
+---
+
+<main class="pt-16 md:pt-20">
+  <!-- 封面：標題、價格 -->
+  <section class="bg-deep text-[#f5f0eb]">
+    <div class="max-w-6xl mx-auto px-4 py-14 md:py-20">
+      <nav class="text-base text-[#c6b8a8]" aria-label="麵包屑">
+        <a href="/" class="hover:text-gold">首頁</a><span class="mx-2">/</span><a href="/services/video/" class="hover:text-gold">AI 影片製作</a><span class="mx-2">/</span><span>{s.name}</span>
+      </nav>
+      <h1 class="mt-6 text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-balance">{s.h1}</h1>
+      <p class="mt-6 max-w-3xl text-xl md:text-2xl leading-relaxed text-[#e6ddd2]">{s.lead}</p>
+      <div class="mt-9 flex flex-col sm:flex-row gap-4">
+        <a href={lineUrl} target="_blank" rel="noopener" class="text-center px-8 py-4 bg-primary hover:bg-primary-dark text-white font-semibold text-xl rounded-full transition-all hover:-translate-y-0.5">加 LINE 聊聊</a>
+        <a href="#examples" class="text-center px-8 py-4 border-2 border-[#f5f0eb]/70 text-[#f5f0eb] hover:bg-[#f5f0eb] hover:text-deep font-semibold text-xl rounded-full transition-all hover:-translate-y-0.5">看範例</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 價格與規格 -->
+  <section class="py-16 md:py-24 bg-bg-secondary">
+    <div class="max-w-6xl mx-auto px-4">
+      <p class="kicker">01　價格與規格</p>
+      <h2 class="text-3xl md:text-4xl font-bold text-text-primary">{s.name}製作費用</h2>
+      <div class={`mt-10 grid gap-5 ${s.offers.length > 1 ? 'md:grid-cols-2' : ''}`}>
+        {s.offers.map(o => (
+          <div class="p-8 rounded-2xl bg-bg-primary border-2 border-primary">
+            <h3 class="text-2xl font-bold text-text-primary">{o.name}</h3>
+            <p class="mt-1 text-lg font-semibold text-primary-dark dark:text-gold">{o.spec}</p>
+            <p class="mt-4 text-4xl md:text-5xl font-bold text-primary tabular-nums">{fmt(o.price)}{o.from && <span class="text-2xl ml-1">起</span>}<span class="ml-3 text-lg font-semibold text-text-secondary">未稅</span></p>
+          </div>
+        ))}
+      </div>
+      <div class="mt-5 grid md:grid-cols-2 gap-5">
+        <div class="p-8 rounded-2xl bg-bg-primary border border-border">
+          <h3 class="text-2xl font-bold text-text-primary">價格包含</h3>
+          <ul class="mt-4 space-y-2 text-lg leading-[1.7] text-text-primary">
+            {s.includes.map(t => <li class="flex gap-3"><span class={dot}></span><span>{t}</span></li>)}
+          </ul>
+        </div>
+        <div class="p-8 rounded-2xl bg-bg-primary border border-border">
+          <h3 class="text-2xl font-bold text-text-primary">你要準備</h3>
+          <ul class="mt-4 space-y-2 text-lg leading-[1.7] text-text-primary">
+            {s.prepare.map(t => <li class="flex gap-3"><span class={dot}></span><span>{t}</span></li>)}
+          </ul>
+        </div>
+      </div>
+      <p class="mt-5 gold-box p-6 rounded-2xl text-lg md:text-xl leading-[1.8] text-text-primary">
+        腳本確認後 <b class="text-primary">7 個工作天</b>交片。<b class="text-primary">長期合作另有專案價。</b>
+      </p>
+    </div>
+  </section>
+
+  <!-- 02 範例 -->
+  <section id="examples" class="py-16 md:py-24 bg-bg-primary scroll-mt-20">
+    <div class="max-w-6xl mx-auto px-4">
+      <p class="kicker">02　範例</p>
+      <h2 class="text-3xl md:text-4xl font-bold text-text-primary">我們做過的片</h2>
+      {s.examplesNote && <p class="mt-4 text-lg md:text-xl leading-[1.8] text-text-primary">{s.examplesNote}</p>}
+      <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+        {s.examples.map(e => (
+          <a href={`https://www.youtube.com/watch?v=${e.id}`} target="_blank" rel="noopener" class="group block rounded-2xl overflow-hidden bg-bg-secondary border border-border hover:shadow-lg transition-shadow">
+            <div class={`overflow-hidden bg-deep ${e.tall ? 'aspect-[9/16] max-h-[460px] w-full' : 'aspect-video'}`}>
+              <img src={`/images/works/${e.img}`} alt={`${e.title}（${e.kind}，${e.length}）`} loading="lazy" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+            </div>
+            <div class="p-5">
+              <p class="text-base font-semibold text-primary-dark dark:text-gold">{e.kind}・{e.length}</p>
+              <h3 class="mt-1 text-xl font-bold leading-snug text-text-primary">{e.title}</h3>
+              <p class="mt-3 inline-flex items-center gap-2 text-lg font-semibold text-primary">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>看影片
+              </p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 問答：不折疊，讓人和搜尋都讀得到 -->
+  <section class="py-16 md:py-24 bg-bg-secondary">
+    <div class="max-w-3xl mx-auto px-4">
+      <p class="kicker">03　常見問題</p>
+      <h2 class="text-3xl md:text-4xl font-bold text-text-primary">{s.name}，大家會問的事</h2>
+      <div class="mt-8 divide-y divide-border border-y border-border">
+        {s.faqs.map(f => (
+          <div class="py-6">
+            <h3 class="text-xl md:text-2xl font-bold text-text-primary">{f.q}</h3>
+            <p class="mt-3 text-lg md:text-xl leading-[1.8] text-text-primary">{f.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 其他影片 -->
+  <section class="py-16 md:py-24 bg-bg-primary">
+    <div class="max-w-6xl mx-auto px-4">
+      <p class="kicker">04　其他影片</p>
+      <h2 class="text-3xl md:text-4xl font-bold text-text-primary">不是你要的？看其他類型</h2>
+      <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {others.map(o => (
+          <a href={`/services/${o.slug}/`} class="block p-6 rounded-2xl bg-bg-secondary border border-border hover:border-primary transition-colors">
+            <h3 class="text-xl font-bold text-text-primary">{o.name}</h3>
+            <p class="mt-2 text-2xl font-bold text-primary tabular-nums">{fmt(Math.min(...o.offers.map(x => x.price)))}{(o.offers.length > 1 || o.offers[0].from) && <span class="text-lg ml-1">起</span>}</p>
+            <p class="mt-2 text-lg leading-[1.7] text-text-primary">{o.cardBody}</p>
+          </a>
+        ))}
+        <a href="/services/wedding/" class="block p-6 rounded-2xl bg-bg-secondary border border-border hover:border-primary transition-colors">
+          <h3 class="text-xl font-bold text-text-primary">AI 婚禮影片</h3>
+          <p class="mt-2 text-2xl font-bold text-primary tabular-nums">NT$25,000<span class="text-lg ml-1">起</span></p>
+          <p class="mt-2 text-lg leading-[1.7] text-text-primary">婚禮故事片 1 分半，含一首原創主題曲。</p>
+        </a>
+      </div>
+      <p class="mt-8 text-lg md:text-xl text-text-primary"><a href="/services/video/" class="font-semibold text-primary hover:underline">回 AI 影片製作總覽 →</a></p>
+    </div>
+  </section>
+
+  <LineCta title="先講你的故事，其他交給我們" />
+</main>
+
+<style>
+  .kicker {
+    margin-bottom: 0.75rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--color-primary);
+  }
+
+  .gold-box {
+    background: rgba(198, 165, 101, 0.1);
+    border-left: 4px solid var(--color-gold);
+  }
+
+  :global(.dark) .gold-box {
+    background: rgba(198, 165, 101, 0.08);
+  }
+</style>

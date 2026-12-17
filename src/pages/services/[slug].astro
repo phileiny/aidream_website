@@ -1,0 +1,59 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import ServiceTypePage from '../../components/ServiceTypePage.astro';
+import { videoServices } from '../../data/videoServices';
+
+// 短劇、知識講解、產品動態、廣告：一種影片一頁，資料在 src/data/videoServices.ts
+export function getStaticPaths() {
+  return videoServices.filter(s => s.published).map(service => ({ params: { slug: service.slug }, props: { service } }));
+}
+
+const { service } = Astro.props;
+const url = `https://aidream.com.tw/services/${service.slug}/`;
+const org = { '@type': 'Organization', name: '星智未來有限公司', url: 'https://aidream.com.tw/' };
+
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: `${service.name}製作`,
+  serviceType: service.keywords,
+  provider: org,
+  areaServed: 'TW',
+  url,
+  offers: service.offers.map(o => ({
+    '@type': 'Offer',
+    name: `${o.name}（${o.spec}）`,
+    priceSpecification: {
+      '@type': 'PriceSpecification',
+      ...(o.from ? { minPrice: o.price } : { price: o.price }),
+      priceCurrency: 'TWD',
+      valueAddedTaxIncluded: false,
+    },
+  })),
+};
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: service.faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const crumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    ['首頁', 'https://aidream.com.tw/'],
+    ['AI 影片製作', 'https://aidream.com.tw/services/video/'],
+    [service.name, url],
+  ].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
+};
+---
+
+<Layout title={service.title} description={service.description} image={`/images/works/${service.examples[0].img}`} keywords={service.keywords}>
+  <script type="application/ld+json" set:html={JSON.stringify(serviceLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(crumbLd)} />
+  <Header />
+  <ServiceTypePage service={service} />
+  <Footer />
+</Layout>
