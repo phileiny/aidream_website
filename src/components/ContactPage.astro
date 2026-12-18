@@ -372,6 +372,7 @@ const inquiryTypes = content.inquiryTypes;
       if (response.ok) {
         form.style.display = 'none';
         successMessage?.classList.remove('hidden');
+        (window as any).gtag?.('event', 'generate_lead', { form_id: 'contact-form' });  // 轉換：表單送出成功（Ray 12-18）
       } else {
         alert(form.dataset.errorMessage);
       }

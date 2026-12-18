@@ -106,6 +106,14 @@ const organizationLd = {
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-9KDE00KE7L');
+      // 轉換（Ray 12-18）：點 LINE、點 Email；在 GA「重要事件」裡標成轉換。表單送出在 ContactPage.astro
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a) return;
+        var href = a.getAttribute('href');
+        if (/^https:\/\/(line\.me|lin\.ee)\//.test(href)) gtag('event', 'click_line', { link_url: href });
+        else if (href.indexOf('mailto:') === 0) gtag('event', 'click_email', { link_url: href });
+      });
     </script>
 
     <!-- Fonts -->
