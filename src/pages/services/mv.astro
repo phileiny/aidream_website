@@ -1,0 +1,196 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import ServiceCategoryPage from '../../components/ServiceCategoryPage.astro';
+
+// 影片類別頁（2026-12-18，Ray：「官網照婚禮那頁的寫法，把其他類別補齊」）。價格照 services/video/pricing 的點數，1 點＝100 元未稅。
+const url = 'https://aidream.com.tw/services/mv/';
+const page = {
+  "kicker": "原創 MV",
+  "h1": [
+    "一首歌，",
+    "講完一個故事"
+  ],
+  "sub": "歌是為這個故事寫的，畫面是為這首歌拍的。",
+  "hero": [
+    "mv_bigai.jpg",
+    "〈筆蓋〉MV：兩人坐在海邊長椅上看夕陽"
+  ],
+  "promises": [
+    {
+      "big": "600 點起",
+      "label": "含一首原創歌，NT$60,000 起（未稅）"
+    },
+    {
+      "big": "3–4 分鐘",
+      "label": "有劇情的完整 MV"
+    },
+    {
+      "big": "兩次修改",
+      "label": "交片後，手機就能標問題"
+    }
+  ],
+  "work": {
+    "kicker": "作品｜《矽谷之戀》原創 MV",
+    "title": "〈筆蓋〉",
+    "desc": "「每個人都在尋找最適合自己的筆蓋。」一首歌，講 Richard 和 Jackie 的故事。",
+    "videoId": "bwoZ5Rhk-Og",
+    "cta": "看〈筆蓋〉MV"
+  },
+  "diffTitle": [
+    "不是畫面配上音樂，",
+    "是一首歌演一齣戲"
+  ],
+  "diffs": [
+    [
+      "有劇情",
+      "角色從頭到尾是同一個人，故事跟著歌走。"
+    ],
+    [
+      "原創歌",
+      "歌詞照你的故事寫。歌是原創的，可以公開播放。"
+    ],
+    [
+      "自備也行",
+      "歌你帶來，我們寫劇本、拍畫面。"
+    ],
+    [
+      "不用拍攝",
+      "不用場地、不用演員、不用外景。"
+    ]
+  ],
+  "stepTitle": "你給故事或歌，其他交給我們",
+  "steps": [
+    {
+      "title": "聊 30 分鐘",
+      "body": "不收費，聽你的故事或你的歌",
+      "icon": "chat"
+    },
+    {
+      "title": "寫歌詞和劇本",
+      "body": "你同意才開工",
+      "icon": "pen"
+    },
+    {
+      "title": "做歌",
+      "body": "原創歌；自備歌曲就跳過這一步",
+      "icon": "note"
+    },
+    {
+      "title": "拍片、剪接",
+      "body": "選角與場景、導戲、歌詞字幕",
+      "icon": "film"
+    },
+    {
+      "title": "兩次修改",
+      "body": "手機就能看片、標問題",
+      "icon": "check"
+    }
+  ],
+  "offers": [
+    {
+      "who": "有故事，還沒有歌",
+      "name": "原創 MV",
+      "points": 600,
+      "from": true,
+      "includes": [
+        "3–4 分鐘，含一首原創歌",
+        "歌詞與劇本",
+        "選角與場景",
+        "AI 生成畫面、導戲與剪接",
+        "歌詞字幕",
+        "交片後兩次修改"
+      ],
+      "note": "角色、場景、造型變多，或片子更長，點數會往上。"
+    },
+    {
+      "who": "已經有歌",
+      "name": "自備歌曲 MV",
+      "points": 480,
+      "from": true,
+      "includes": [
+        "3–4 分鐘，歌你帶來",
+        "劇本",
+        "選角與場景",
+        "AI 生成畫面、導戲與剪接",
+        "歌詞字幕",
+        "交片後兩次修改"
+      ]
+    }
+  ],
+  "side": {
+    "who": "不確定要哪一種",
+    "title": "先聊聊",
+    "big": "不收費",
+    "body": "聊 30 分鐘。我們先看需求，再給你劇本和確定的點數，你同意才開工。MV 的交期會在這時候告訴你。"
+  },
+  "when": [
+    "用在哪裡？",
+    "品牌主題曲、週年紀念、送人的一首歌、影集或小說的主題曲。"
+  ],
+  "faqs": [
+    {
+      "q": "AI 原創 MV 多少錢？",
+      "a": "原創 MV（3–4 分鐘，含一首原創歌）600 點起，也就是 NT$60,000 起（未稅）。自備歌曲 MV 480 點起，也就是 NT$48,000 起（未稅）。1 點＝100 元。"
+    },
+    {
+      "q": "「起」是什麼意思？",
+      "a": "是最基本的情況：一個故事、兩到三個主要角色。角色、場景、造型變多，或片子更長，點數會往上。我們先看需求，再給你劇本和確定的點數，你同意才開工。"
+    },
+    {
+      "q": "多久可以交片？",
+      "a": "MV 的交期依長度和場景數而定，看完需求後告訴你。"
+    },
+    {
+      "q": "歌可以公開播放嗎？",
+      "a": "可以。原創 MV 的歌是為你寫的原創歌。不含真人歌手錄唱。"
+    },
+    {
+      "q": "可以改幾次？",
+      "a": "交片後可以修改兩次，範圍是字幕、配樂、剪輯節奏。改故事方向或腳本，另行報價。"
+    },
+    {
+      "q": "影片可以用多久？",
+      "a": "款項付清後可以永久使用。我們交 mp4、字幕檔和縮圖。"
+    }
+  ],
+  "cta": [
+    "先講你的故事，或讓我們聽你的歌",
+    "聊 30 分鐘，不收費。"
+  ]
+};
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'AI 原創 MV 製作',
+  serviceType: 'AI MV 製作、原創 MV、原創歌曲、音樂影片',
+  provider: { '@type': 'Organization', name: '星智未來有限公司', url: 'https://aidream.com.tw/' },
+  areaServed: 'TW',
+  url,
+  offers: page.offers.map(o => ({
+    '@type': 'Offer',
+    name: o.name,
+    description: o.includes.join('、'),
+    priceSpecification: { '@type': 'PriceSpecification', [o.from ? 'minPrice' : 'price']: o.points * 100, priceCurrency: 'TWD', valueAddedTaxIncluded: false },
+  })),
+};
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: page.faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+
+<Layout
+  title="AI 原創 MV 製作｜原創歌曲、劇情 MV｜星智未來"
+  description="有一個故事，或有一首歌，我們把它拍成一支有劇情的 MV：歌詞與劇本、選角與場景、AI 生成畫面、導戲與剪接、歌詞字幕。原創 MV（含一首原創歌）600 點起（NT$60,000 起，未稅），自備歌曲 MV 480 點起（NT$48,000 起，未稅），含兩次修改。"
+  image="/images/works/mv_bigai.jpg"
+  keywords="AI MV 製作, 原創 MV, AI 音樂影片, 劇情 MV, 原創歌曲 製作, MV 製作 價格"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(serviceLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  <Header />
+  <ServiceCategoryPage {...page} />
+  <Footer />
+</Layout>

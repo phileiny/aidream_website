@@ -3,12 +3,12 @@ import LineCta from './LineCta.astro';
 
 // 婚禮場景頁（2026-11-08）：照 aidream-strategy/analysis/2026-11-07_工具貶值與方向選擇.md
 // 方向 A「婚禮故事片」＋網站三件事（品質＝作品、交期、價格）。主打作品《三生嫁衣》。
-// 價格 Ray 11-08 定：1.5 分鐘 NT$25,000 起，含一首原創主題曲；婚顧代製另談。
+// 價格 Ray 11-08 定：1.5 分鐘 NT$25,000 起，含一首原創主題曲；婚顧代製另談。12-18 改成「250 點起（NT$25,000 起，未稅）」，和點數頁一致。
 // 不寫是誰來詢價、不寫用什麼工具拍（Ray 11-08）。Richard、Jackie 是星智未來自己的角色。
 const VIDEO_ID = '3N0B_4LUFfE';   // YouTube 不公開，嵌入可播
 
 const promises = [
-  { big: 'NT$25,000 起', label: '1 分半，一個完整的故事' },
+  { big: '250 點起', label: '1 分半，NT$25,000 起（未稅）' },
   { big: '原創主題曲', label: '照你們的故事寫詞' },
   { big: '7 個工作天', label: '劇本確認後交片' },
 ];
@@ -45,7 +45,7 @@ const icons: Record<string, string> = {
 const includes = ['劇本', '每一世的妝造與場景', '拍片、剪接', '一首原創主題曲（先給兩版挑，歌詞可改一次）', '歌詞字幕、片頭片尾', '交片後兩次修改'];
 
 const faqs = [
-  { q: '婚禮故事片多少錢？', a: '1 分半 NT$25,000 起，含一首原創主題曲。世數、造型套數變多，或片子更長，依需求報價。先聊 30 分鐘，不收費。' },
+  { q: '婚禮故事片多少錢？', a: '1 分半 250 點起，1 點＝100 元，也就是 NT$25,000 起（未稅），含一首原創主題曲。世數、造型套數變多，或片子更長，依需求報價。先聊 30 分鐘，不收費。' },
   { q: '多久可以交片？', a: '劇本確認後 7 個工作天。婚期前一個月來找我們，時間最從容。' },
   { q: '會像我們嗎？', a: '我們用你們的照片做每一世的妝造。需要正面、側面清楚的照片各幾張，會在開工前告訴你們要哪些。' },
   { q: '一定要拍三世嗎？', a: '不用。三世是《三生嫁衣》的故事。你們的故事可能是一世、兩個城市，或從相遇那天一路到婚禮。' },
@@ -170,7 +170,8 @@ const dot = 'mt-3 w-2 h-2 rounded-full bg-primary flex-shrink-0';
         <div class="p-8 rounded-2xl bg-bg-primary border-2 border-primary">
           <p class="text-base font-semibold tracking-wider text-primary-dark dark:text-gold">給新人</p>
           <h3 class="mt-2 text-2xl font-bold text-text-primary">婚禮故事片 1 分半</h3>
-          <p class="mt-3 text-4xl md:text-5xl font-bold text-primary tabular-nums">NT$25,000<span class="text-2xl ml-1">起</span></p>
+          <p class="mt-3 text-4xl md:text-5xl font-bold text-primary tabular-nums">250<span class="text-2xl ml-1">點起</span></p>
+          <p class="mt-2 text-lg text-text-primary tabular-nums">NT$25,000 起（未稅）。<a href="/services/video/pricing/" class="text-primary underline underline-offset-4">1 點＝100 元</a></p>
           <ul class="mt-6 space-y-2 text-lg leading-[1.7] text-text-primary">
             {includes.map(t => <li class="flex gap-3"><span class={dot}></span><span>{t}</span></li>)}
           </ul>

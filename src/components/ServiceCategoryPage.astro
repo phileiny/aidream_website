@@ -1,0 +1,197 @@
+---
+import LineCta from './LineCta.astro';
+
+// 影片類別頁的共用版型（2026-12-18）：照婚禮頁（ServiceWeddingPage）的段落：封面 → 三個承諾 → 作品 → 不一樣的地方 → 怎麼做 → 價格 → 常見問題。
+// 來由：12-18 用無痕 ChatGPT 問七種問法，官網有獨立一頁、寫明價格交期修改次數的用途都被推薦，泛稱的沒有
+// （aidream-strategy/analysis/2026-12-18_ChatGPT推薦測試_六種問法.md）。Ray 12-18：「官網照婚禮那頁的寫法，把其他類別補齊」。
+// 價格寫法 Ray 12-18 定：點數＋換算台幣（1 點＝100 元未稅）。內容只寫點數頁（services/video/pricing）已經公開的條件。
+interface Props {
+  kicker: string;
+  h1: [string, string];
+  sub: string;
+  hero: [string, string];                       // 圖檔、alt
+  promises: { big: string; label: string }[];
+  work: { kicker: string; title: string; desc: string; videoId: string; vertical?: boolean; cta: string };
+  gallery?: { img: string; alt: string; label: string; body: string }[];
+  diffTitle: [string, string];
+  diffs: [string, string][];
+  diffImgs?: [string, string][];
+  stepTitle: string;
+  steps: { title: string; body: string; icon: string }[];
+  offers: { who: string; name: string; points: number; from?: boolean; includes: string[]; note?: string }[];
+  side: { who: string; title: string; big: string; body: string };
+  when: [string, string];
+  faqs: { q: string; a: string }[];
+  cta: [string, string];
+}
+const p = Astro.props;
+const nt = (pts: number) => `NT$${(pts * 100).toLocaleString('en-US')}`;
+const icons: Record<string, string> = {
+  chat: 'M4 5h16v11H8l-4 4V5z',
+  pen: 'M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4',
+  user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
+  film: 'M4 5h16v14H4zM8 5v14M16 5v14M4 9h4M4 15h4M16 9h4M16 15h4',
+  check: 'M5 12l5 5L20 7',
+  note: 'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',
+};
+const dot = 'mt-3 w-2 h-2 rounded-full bg-primary flex-shrink-0';
+---
+
+<main class="pt-16 md:pt-20">
+  <!-- 封面 -->
+  <section class="relative min-h-[min(70vh,660px)] md:min-h-[min(78vh,760px)] flex items-end overflow-hidden bg-deep">
+    <img src={`/images/works/${p.hero[0]}`} alt={p.hero[1]} class="absolute inset-0 w-full h-full object-cover" fetchpriority="high" />
+    <div class="absolute inset-0 bg-gradient-to-t from-[#1a1410] via-[#1a1410]/75 to-[#1a1410]/15"></div>
+    <div class="relative z-10 w-full max-w-6xl mx-auto px-4 pb-14 md:pb-20">
+      <h1 class="text-[#f5f0eb]">
+        <span class="block text-lg md:text-xl font-semibold tracking-wider text-gold mb-4">{p.kicker}</span>
+        <span class="block text-4xl md:text-6xl lg:text-7xl font-bold leading-tight"><span class="inline-block">{p.h1[0]}</span><span class="inline-block">{p.h1[1]}</span></span>
+      </h1>
+      <p class="mt-6 text-xl md:text-2xl leading-relaxed text-[#e6ddd2]">{p.sub}</p>
+      <div class="mt-9 flex flex-col sm:flex-row gap-4">
+        <a href="#film" class="text-center px-8 py-4 bg-primary hover:bg-primary-dark text-white font-semibold text-xl rounded-full transition-all hover:-translate-y-0.5">{p.work.cta}</a>
+        <a href="https://line.me/ti/p/vnlYIFBlYi" target="_blank" rel="noopener" class="text-center px-8 py-4 border-2 border-[#f5f0eb]/70 text-[#f5f0eb] hover:bg-[#f5f0eb] hover:text-deep font-semibold text-xl rounded-full transition-all hover:-translate-y-0.5">加 LINE 聊聊</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 價格、規格、交期 -->
+  <section class="bg-bg-primary border-b border-border">
+    <div class="max-w-6xl mx-auto px-4 grid sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border">
+      {p.promises.map(x => (
+        <div class="py-8 md:py-10 text-center">
+          <p class="text-3xl md:text-4xl font-bold text-primary tabular-nums">{x.big}</p>
+          <p class="mt-2 text-lg md:text-xl text-text-primary">{x.label}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 作品 -->
+  <section id="film" class="scroll-mt-20 py-16 md:py-24 bg-deep">
+    <div class="max-w-5xl mx-auto px-4">
+      <p class="kicker text-center" style="color: var(--color-gold)">{p.work.kicker}</p>
+      <h2 class="text-3xl md:text-5xl font-bold text-center leading-tight text-[#f5f0eb]">{p.work.title}</h2>
+      <p class="mt-4 text-xl md:text-2xl text-center leading-relaxed text-[#e6ddd2]">{p.work.desc}</p>
+      <div class={`mt-10 rounded-2xl overflow-hidden shadow-2xl bg-black ${p.work.vertical ? 'aspect-[9/16] max-w-sm mx-auto' : 'aspect-video'}`}>
+        <iframe class="w-full h-full" src={`https://www.youtube-nocookie.com/embed/${p.work.videoId}?rel=0`} title={p.work.title} loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      {p.gallery && (
+        <div class={`mt-12 grid gap-6 ${p.gallery.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
+          {p.gallery.map(l => (
+            <figure class="rounded-2xl overflow-hidden bg-white/5 border border-white/15">
+              <img src={`/images/works/${l.img}`} alt={l.alt} loading="lazy" class="w-full aspect-video object-cover" />
+              <figcaption class="p-6">
+                <p class="text-base font-semibold tracking-wider text-gold">{l.label}</p>
+                <p class="mt-2 text-lg leading-[1.7] text-[#f5f0eb]">{l.body}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- 01 不一樣的地方 -->
+  <section class="py-16 md:py-24 bg-bg-secondary">
+    <div class={`max-w-6xl mx-auto px-4 grid gap-10 md:gap-14 items-center ${p.diffImgs ? 'md:grid-cols-2' : ''}`}>
+      <div class={p.diffImgs ? '' : 'max-w-3xl mx-auto w-full'}>
+        <p class="kicker">01　不一樣的地方</p>
+        <h2 class="text-3xl md:text-4xl font-bold mb-8 leading-snug text-text-primary">{p.diffTitle[0]}<br />{p.diffTitle[1]}</h2>
+        <dl>
+          {p.diffs.map(([k, v]) => (
+            <div class="flex items-baseline gap-4 py-3 border-b border-border last:border-0">
+              <dt class="w-32 flex-shrink-0 text-2xl font-bold text-primary">{k}</dt>
+              <dd class="text-lg leading-relaxed text-text-primary">{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      {p.diffImgs && (
+        <div class={`grid gap-3 ${p.diffImgs.length > 1 ? 'grid-cols-2' : ''}`}>
+          {p.diffImgs.map(([img, alt]) => <img src={`/images/works/${img}`} alt={alt} loading="lazy" class={`w-full rounded-xl object-cover shadow-md ${p.diffImgs!.length > 1 ? 'aspect-[4/5]' : 'aspect-video'}`} />)}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- 02 我們怎麼做 -->
+  <section class="py-16 md:py-24 bg-bg-primary">
+    <div class="max-w-6xl mx-auto px-4">
+      <p class="kicker text-center">02　我們怎麼做</p>
+      <h2 class="text-3xl md:text-4xl font-bold text-center text-text-primary">{p.stepTitle}</h2>
+      <ol class="mt-12 grid md:grid-cols-5 gap-6 md:gap-0">
+        {p.steps.map((s, i) => (
+          <li class="relative flex md:flex-col items-center md:text-center gap-5 md:gap-4 md:px-3">
+            {i < p.steps.length - 1 && <span class="hidden md:block absolute top-10 left-1/2 w-full h-0.5 bg-primary/30" aria-hidden="true"></span>}
+            <span class="relative z-10 flex-shrink-0 w-16 h-16 md:w-20 md:h-20 rounded-full bg-primary text-white flex items-center justify-center shadow-md">
+              <svg class="w-8 h-8 md:w-9 md:h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icons[s.icon]} /></svg>
+            </span>
+            <div>
+              <p class="text-base font-semibold text-primary-dark dark:text-gold">第 {i + 1} 步</p>
+              <h3 class="text-2xl font-bold text-text-primary">{s.title}</h3>
+              <p class="mt-1 text-lg leading-relaxed text-text-primary">{s.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 03 價格 -->
+  <section id="price" class="scroll-mt-20 py-16 md:py-24 bg-bg-secondary">
+    <div class="max-w-5xl mx-auto px-4">
+      <p class="kicker text-center">03　價格</p>
+      <h2 class="text-3xl md:text-4xl font-bold text-center text-text-primary">寫清楚，再開工</h2>
+      <div class="mt-10 grid md:grid-cols-2 gap-6">
+        {p.offers.map((o, i) => (
+          <div class={`p-8 rounded-2xl bg-bg-primary ${i === 0 ? 'border-2 border-primary' : 'border border-border'}`}>
+            <p class="text-base font-semibold tracking-wider text-primary-dark dark:text-gold">{o.who}</p>
+            <h3 class="mt-2 text-2xl font-bold text-text-primary">{o.name}</h3>
+            <p class="mt-3 text-4xl md:text-5xl font-bold text-primary tabular-nums">{o.points}<span class="text-2xl ml-1">點{o.from ? '起' : ''}</span></p>
+            <p class="mt-2 text-lg text-text-primary tabular-nums">{nt(o.points)}{o.from ? ' 起' : ''}（未稅）</p>
+            <ul class="mt-6 space-y-2 text-lg leading-[1.7] text-text-primary">
+              {o.includes.map(t => <li class="flex gap-3"><span class={dot}></span><span>{t}</span></li>)}
+            </ul>
+            {o.note && <p class="mt-5 text-base leading-relaxed text-text-secondary">{o.note}</p>}
+          </div>
+        ))}
+        <div class="p-8 rounded-2xl bg-bg-primary border border-border flex flex-col">
+          <p class="text-base font-semibold tracking-wider text-primary-dark dark:text-gold">{p.side.who}</p>
+          <h3 class="mt-2 text-2xl font-bold text-text-primary">{p.side.title}</h3>
+          <p class="mt-3 text-4xl md:text-5xl font-bold text-primary">{p.side.big}</p>
+          <p class="mt-6 text-lg leading-[1.8] text-text-primary flex-1">{p.side.body}</p>
+          <a href="/contact/" class="mt-6 self-start inline-block px-6 py-3 border-2 border-primary text-primary hover:bg-primary hover:text-white font-semibold text-lg rounded-full transition-all">聯繫我們</a>
+        </div>
+      </div>
+      <p class="mt-6 text-lg text-center text-text-primary">1 點＝100 元（未稅）。<a href="/services/video/pricing/" class="text-primary underline underline-offset-4">看所有影片類別的點數</a></p>
+      <p class="mt-8 gold-box p-6 rounded-2xl text-lg md:text-xl leading-[1.8] text-text-primary">
+        <b class="text-primary">{p.when[0]}</b>{p.when[1]}
+      </p>
+    </div>
+  </section>
+
+  <!-- 常見問題 -->
+  <section class="py-16 md:py-24 bg-bg-primary">
+    <div class="max-w-3xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold mb-10 text-text-primary text-center">常見問題</h2>
+      <dl class="divide-y divide-border border-y border-border">
+        {p.faqs.map(f => (
+          <div class="py-6">
+            <dt class="text-xl font-semibold text-text-primary">{f.q}</dt>
+            <dd class="mt-2 text-lg leading-[1.8] text-text-primary">{f.a}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <LineCta title={p.cta[0]} body={p.cta[1]} />
+</main>
+
+<style>
+  .kicker { margin-bottom: 0.75rem; font-size: 1.05rem; font-weight: 600; letter-spacing: 0.08em; color: var(--color-primary); }
+  .gold-box { background: rgba(198, 165, 101, 0.1); border-left: 4px solid var(--color-gold); }
+  :global(.dark) .gold-box { background: rgba(198, 165, 101, 0.08); }
+</style>

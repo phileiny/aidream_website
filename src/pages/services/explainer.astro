@@ -1,0 +1,206 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import ServiceCategoryPage from '../../components/ServiceCategoryPage.astro';
+
+// 影片類別頁（2026-12-18，Ray：「官網照婚禮那頁的寫法，把其他類別補齊」）。價格照 services/video/pricing 的點數，1 點＝100 元未稅。
+const url = 'https://aidream.com.tw/services/explainer/';
+const page = {
+  "kicker": "AI 知識講解影片",
+  "h1": [
+    "同一件事，",
+    "不用再講一百遍"
+  ],
+  "sub": "講師主講加圖卡，把你的專業講清楚。",
+  "hero": [
+    "xz_title.jpg",
+    "星智見聞片頭"
+  ],
+  "promises": [
+    {
+      "big": "50 點起",
+      "label": "60 秒短片 NT$5,000；3–4 分鐘長片 200 點（未稅）"
+    },
+    {
+      "big": "不用進棚",
+      "label": "AI 主播，或照你本人做"
+    },
+    {
+      "big": "7 個工作天",
+      "label": "腳本確認後交片"
+    }
+  ],
+  "work": {
+    "kicker": "作品｜每週一集的知識節目",
+    "title": "《星智見聞》",
+    "desc": "AI 主播主講，重點用圖卡畫給你看。",
+    "videoId": "uiHndI-6luo",
+    "cta": "看《星智見聞》"
+  },
+  "gallery": [
+    {
+      "img": "xz_host.jpg",
+      "alt": "星智見聞：AI 主播",
+      "label": "講師",
+      "body": "AI 主播主講。也可以照你本人的樣子和聲音做。"
+    },
+    {
+      "img": "xz_chart.jpg",
+      "alt": "星智見聞：全球手機出貨量圖解",
+      "label": "圖卡",
+      "body": "數字和流程畫成圖，觀眾一眼看懂。"
+    }
+  ],
+  "diffTitle": [
+    "不是把簡報念一遍，",
+    "是有人把重點講給你聽"
+  ],
+  "diffs": [
+    [
+      "有講師",
+      "有一個人看著鏡頭講，觀眾才會聽下去。"
+    ],
+    [
+      "有圖卡",
+      "數字、流程、比較，都畫成圖。"
+    ],
+    [
+      "講稿我們寫",
+      "你給資料或講一遍，我們整理成講稿，你確認才開工。"
+    ],
+    [
+      "不用進棚",
+      "不用架燈、不用錄音室、不用重錄。"
+    ]
+  ],
+  "stepTitle": "你給資料，其他交給我們",
+  "steps": [
+    {
+      "title": "聊 30 分鐘",
+      "body": "不收費，找出這支片要講的那一件事",
+      "icon": "chat"
+    },
+    {
+      "title": "寫講稿",
+      "body": "你同意才開工",
+      "icon": "pen"
+    },
+    {
+      "title": "定講師",
+      "body": "AI 主播，或照你本人做",
+      "icon": "user"
+    },
+    {
+      "title": "做圖卡、剪接",
+      "body": "講師畫面、圖卡、字幕",
+      "icon": "film"
+    },
+    {
+      "title": "兩次修改",
+      "body": "手機就能看片、標問題",
+      "icon": "check"
+    }
+  ],
+  "offers": [
+    {
+      "who": "講完整一個主題",
+      "name": "知識講解長片",
+      "points": 200,
+      "includes": [
+        "3–4 分鐘，橫式 16:9",
+        "講師主講加圖卡",
+        "講稿",
+        "講師（AI 主播，或照本人做）",
+        "剪接、字幕",
+        "交片後兩次修改"
+      ]
+    },
+    {
+      "who": "一支講一個重點",
+      "name": "講解短片",
+      "points": 50,
+      "includes": [
+        "60 秒，直式 9:16",
+        "講稿",
+        "講師（AI 主播，或照本人做）",
+        "圖卡、剪接、字幕",
+        "交片後兩次修改"
+      ]
+    }
+  ],
+  "side": {
+    "who": "每個月固定要發片",
+    "title": "長期合作",
+    "big": "另有方案",
+    "body": "每月固定做幾支，講師和風格可以一直沿用。加 LINE 告訴我們你每個月想發幾支，我們當天回覆。"
+  },
+  "when": [
+    "用在哪裡？",
+    "招生說明、產品教學、對客人的常見問題、內部訓練、每週固定更新的頻道。"
+  ],
+  "faqs": [
+    {
+      "q": "AI 知識講解影片多少錢？",
+      "a": "知識講解長片（3–4 分鐘，橫式，講師主講加圖卡）200 點，也就是 NT$20,000（未稅）。講解短片（60 秒，直式，一支講一個重點）50 點，也就是 NT$5,000（未稅）。1 點＝100 元。"
+    },
+    {
+      "q": "多久可以交片？",
+      "a": "腳本確認後 7 個工作天。"
+    },
+    {
+      "q": "講師一定要是 AI 主播嗎？",
+      "a": "不一定。可以用 AI 主播，也可以照你本人做。開工前會告訴你需要哪些照片和錄音。"
+    },
+    {
+      "q": "講稿誰寫？",
+      "a": "我們寫。你給資料，或用自己的話講一遍，我們整理成講稿，你確認才開工。"
+    },
+    {
+      "q": "可以改幾次？",
+      "a": "交片後可以修改兩次，範圍是字幕、配樂、剪輯節奏。改故事方向或腳本，另行報價。"
+    },
+    {
+      "q": "影片可以用多久？",
+      "a": "款項付清後可以永久使用。我們交 mp4、字幕檔和縮圖。"
+    }
+  ],
+  "cta": [
+    "先講你最常被問的那一題",
+    "聊 30 分鐘，不收費。"
+  ]
+};
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'AI 知識講解影片製作',
+  serviceType: 'AI 知識講解影片、解說影片、講師影片、AI 主播影片、教學影片',
+  provider: { '@type': 'Organization', name: '星智未來有限公司', url: 'https://aidream.com.tw/' },
+  areaServed: 'TW',
+  url,
+  offers: page.offers.map(o => ({
+    '@type': 'Offer',
+    name: o.name,
+    description: o.includes.join('、'),
+    priceSpecification: { '@type': 'PriceSpecification', [o.from ? 'minPrice' : 'price']: o.points * 100, priceCurrency: 'TWD', valueAddedTaxIncluded: false },
+  })),
+};
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: page.faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+
+<Layout
+  title="AI 知識講解影片製作｜講師影片、AI 主播、圖解解說｜星智未來"
+  description="把你一講再講的專業，做成一支講得清楚的影片：講師主講加圖卡，講師可以是 AI 主播，或照你本人做，不用進棚。知識講解長片 3–4 分鐘 200 點（NT$20,000，未稅），60 秒講解短片 50 點（NT$5,000，未稅），腳本確認後 7 個工作天交片，含兩次修改。"
+  image="/images/works/xz_title.jpg"
+  keywords="AI 知識講解影片, AI 解說影片, AI 主播, 講師影片製作, 教學影片製作, 企業 知識影片, AI 講解影片 價格"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(serviceLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  <Header />
+  <ServiceCategoryPage {...page} />
+  <Footer />
+</Layout>

@@ -1,0 +1,206 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import ServiceCategoryPage from '../../components/ServiceCategoryPage.astro';
+
+// 影片類別頁（2026-12-18，Ray：「官網照婚禮那頁的寫法，把其他類別補齊」）。價格照 services/video/pricing 的點數，1 點＝100 元未稅。
+const url = 'https://aidream.com.tw/services/short-drama/';
+const page = {
+  "kicker": "AI 短劇｜品牌短劇",
+  "h1": [
+    "把你的店，",
+    "拍成一齣戲"
+  ],
+  "sub": "有劇情、有你本人，一分鐘讓人記得你。",
+  "hero": [
+    "laifu_gun.jpg",
+    "搬家公司短劇《搬家不用打仗》：客人的爸爸端著槍，搬家像打仗"
+  ],
+  "promises": [
+    {
+      "big": "120 點",
+      "label": "1 分鐘短劇，NT$12,000（未稅）"
+    },
+    {
+      "big": "照本人做",
+      "label": "人照本人，店照實景"
+    },
+    {
+      "big": "7 個工作天",
+      "label": "腳本確認後交片"
+    }
+  ],
+  "work": {
+    "kicker": "作品｜搬家公司品牌短劇",
+    "title": "《搬家不用打仗》",
+    "desc": "嚴陣以待的客人，遇到一家「您先休息就好」的搬家公司。",
+    "videoId": "jQCWOH7mh1U",
+    "vertical": true,
+    "cta": "看《搬家不用打仗》"
+  },
+  "gallery": [
+    {
+      "img": "mz_temple.jpg",
+      "alt": "木柵順便傳說第二集：情侶拜月老",
+      "label": "系列短劇",
+      "body": "《木柵順便傳說》：一集一個木柵傳說，角色一集一集沿用。"
+    },
+    {
+      "img": "laifu_kitchen.jpg",
+      "alt": "搬家公司短劇：搬完家，客人在新家的廚房",
+      "label": "品牌短劇",
+      "body": "搬家公司《搬家不用打仗》：固定角色，老闆照本人做。"
+    }
+  ],
+  "diffTitle": [
+    "不是把產品念一遍，",
+    "是讓人看完一個故事"
+  ],
+  "diffs": [
+    [
+      "有劇情",
+      "有開頭、有轉折、有讓人笑出來或記住的那一刻。"
+    ],
+    [
+      "是你本人",
+      "人照本人做，店照實景做，客人認得出來。"
+    ],
+    [
+      "不用拍攝",
+      "不用清場、不用找演員、不用等天氣。你講，我們拍。"
+    ],
+    [
+      "可以連載",
+      "角色和風格可以一直沿用，一集接一集。"
+    ]
+  ],
+  "diffImgs": [
+    [
+      "mz_panda.jpg",
+      "木柵順便傳說第一集：一隻熊貓走在木柵街上"
+    ],
+    [
+      "laifu_door.jpg",
+      "搬家公司短劇：搬完家的第一頓晚餐"
+    ]
+  ],
+  "stepTitle": "你講你的事，其他交給我們",
+  "steps": [
+    {
+      "title": "聊 30 分鐘",
+      "body": "不收費，找出這支片要講的那一件事",
+      "icon": "chat"
+    },
+    {
+      "title": "寫劇本",
+      "body": "你同意才開工",
+      "icon": "pen"
+    },
+    {
+      "title": "定角色和場景",
+      "body": "人照本人做，店照實景做",
+      "icon": "user"
+    },
+    {
+      "title": "拍片、剪接",
+      "body": "AI 生成畫面、導戲、配樂、字幕",
+      "icon": "film"
+    },
+    {
+      "title": "兩次修改",
+      "body": "手機就能看片、標問題",
+      "icon": "check"
+    }
+  ],
+  "offers": [
+    {
+      "who": "給店家、中小企業",
+      "name": "1 分鐘短劇",
+      "points": 120,
+      "includes": [
+        "60–75 秒，直式 9:16",
+        "劇本",
+        "選角與場景（人照本人做，店照實景做）",
+        "AI 生成畫面、導戲與剪接",
+        "配樂、字幕",
+        "交片後兩次修改"
+      ],
+      "note": "更長的片、系列劇，依需求報價。"
+    }
+  ],
+  "side": {
+    "who": "每個月固定要發片",
+    "title": "長期合作",
+    "big": "另有方案",
+    "body": "每月固定做幾支，角色和風格可以一直沿用。加 LINE 告訴我們你每個月想發幾支，我們當天回覆。"
+  },
+  "when": [
+    "放在哪裡？",
+    "Reels、Shorts、TikTok、LINE 官方帳號，或店裡的螢幕。"
+  ],
+  "faqs": [
+    {
+      "q": "AI 短劇多少錢？",
+      "a": "1 分鐘短劇（60–75 秒，直式）120 點，1 點＝100 元，也就是 NT$12,000（未稅）。含劇本、角色與場景、AI 生成畫面、剪接、配樂、字幕和兩次修改。"
+    },
+    {
+      "q": "多久可以交片？",
+      "a": "腳本確認後 7 個工作天。"
+    },
+    {
+      "q": "需要到現場拍嗎？",
+      "a": "不用。我們用你提供的照片做角色和場景：人照本人做，店照實景做。開工前會告訴你要哪些照片。"
+    },
+    {
+      "q": "可以做成系列嗎？",
+      "a": "可以。角色和風格可以一直沿用，每月固定做幾支另有長期合作方案。"
+    },
+    {
+      "q": "可以改幾次？",
+      "a": "交片後可以修改兩次，範圍是字幕、配樂、剪輯節奏。改故事方向或腳本，另行報價。"
+    },
+    {
+      "q": "影片可以用多久？",
+      "a": "款項付清後可以永久使用。我們交 mp4、字幕檔和縮圖。"
+    }
+  ],
+  "cta": [
+    "先講你的店，我們告訴你可以怎麼拍",
+    "聊 30 分鐘，不收費。"
+  ]
+};
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'AI 短劇製作｜品牌短劇',
+  serviceType: 'AI 短劇、品牌短劇、店家短影音、AI 故事行銷',
+  provider: { '@type': 'Organization', name: '星智未來有限公司', url: 'https://aidream.com.tw/' },
+  areaServed: 'TW',
+  url,
+  offers: page.offers.map(o => ({
+    '@type': 'Offer',
+    name: o.name,
+    description: o.includes.join('、'),
+    priceSpecification: { '@type': 'PriceSpecification', [o.from ? 'minPrice' : 'price']: o.points * 100, priceCurrency: 'TWD', valueAddedTaxIncluded: false },
+  })),
+};
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: page.faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+
+<Layout
+  title="AI 短劇製作｜品牌短劇、店家短影音｜星智未來"
+  description="把你的店、你的品牌拍成一支有劇情的 1 分鐘短劇：人照本人做，店照實景做，不用拍攝、不用找演員。1 分鐘短劇 120 點（NT$12,000，未稅），腳本確認後 7 個工作天交片，含兩次修改。每月固定發片另有方案。"
+  image="/images/works/laifu_gun.jpg"
+  keywords="AI 短劇, AI 短劇製作, 品牌短劇, 店家短影音, AI 故事行銷, 中小企業 品牌故事 影片, AI 短劇 價格"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(serviceLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  <Header />
+  <ServiceCategoryPage {...page} />
+  <Footer />
+</Layout>
