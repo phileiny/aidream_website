@@ -1,4 +1,5 @@
 ---
+import LineButton from './LineButton.astro';
 import LineCta from './LineCta.astro';
 
 // 婚禮場景頁（2026-11-08）：照 aidream-strategy/analysis/2026-11-07_工具貶值與方向選擇.md
@@ -176,6 +177,7 @@ const dot = 'mt-3 w-2 h-2 rounded-full bg-primary flex-shrink-0';
             {includes.map(t => <li class="flex gap-3"><span class={dot}></span><span>{t}</span></li>)}
           </ul>
           <p class="mt-5 text-base leading-relaxed text-text-secondary">世數、造型套數變多，或片子更長，依需求報價。</p>
+          <LineButton label="加 LINE，說說你們的故事">先聊 30 分鐘，不收費。<br />告訴我們婚期，和你們怎麼認識的就好。</LineButton>
         </div>
         <div class="p-8 rounded-2xl bg-bg-primary border border-border flex flex-col">
           <p class="text-base font-semibold tracking-wider text-primary-dark dark:text-gold">給婚顧、求婚公司</p>
