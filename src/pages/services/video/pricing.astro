@@ -5,12 +5,12 @@ import Footer from '../../../components/Footer.astro';
 import LineCta from '../../../components/LineCta.astro';
 
 // 影片類別與點數（Ray 12-18）：價格不放在主要頁面（Nicole 12-17：標價影響質感），另開這一頁照類別列。
-// 點數照麗諾報價單的點數表，1 點＝100 元未稅（Ray 12-17）；婚禮、MV 照公開價換算成點數（Ray 12-18）。
+// 點數照麗諾報價單的點數表，1 點＝100 元未稅（Ray 12-17）；婚禮、MV 是客製化，直接寫金額（Ray 12-29：點數是企業長約的算法）。
 // 不列：30 秒短劇（不單賣）、30 秒廣告（還沒有作品和定價）、月約方案的月費和折扣（不上官網，Ray 12-09）。
 // 這一頁不放導覽列，從影片頁、聯繫頁的文字連結和頁尾進來。
 const POINT = 100;
 
-interface Offer { name: string; spec: string; points: number; from?: boolean }
+interface Offer { name: string; spec: string; points?: number; price?: number; from?: boolean }   // price：直接寫金額，不用點數
 interface Category {
   id: string;
   name: string;
@@ -27,7 +27,7 @@ const categories: Category[] = [
     id: 'wedding',
     name: 'AI 婚禮故事片',
     suit: '想在婚禮上放一支只屬於你們兩個人的故事。',
-    offers: [{ name: '婚禮故事片', spec: '1 分半，含一首原創主題曲', points: 250, from: true }],
+    offers: [{ name: '婚禮故事片', spec: '1 分半，含一首原創主題曲（未稅）', price: 25000, from: true }],
     includes: '故事企劃、原創主題曲、選角與造型（照本人做）、AI 生成畫面、剪接、字幕、兩次修改。',
     img: ['ss_white.jpg', '《三生嫁衣》：白紗下的她笑了'],
     link: ['看婚禮故事片的完整介紹', '/services/wedding/'],
@@ -36,7 +36,10 @@ const categories: Category[] = [
     id: 'short-drama',
     name: 'AI 短劇',
     suit: '店開很久了，還是沒人記得你。',
-    offers: [{ name: '1 分鐘短劇', spec: '60–75 秒，直式 9:16', points: 120 }],
+    offers: [
+      { name: '1 分鐘短劇', spec: '60–75 秒，直式 9:16', points: 120 },
+      { name: '2 分鐘短劇', spec: '故事長一點，直式 9:16', points: 240 },
+    ],
     includes: '劇本、選角與場景（人照本人做，店照實景做）、AI 生成畫面、導戲與剪接、配樂、字幕、兩次修改。',
     img: ['mz_panda.jpg', '《木柵順便傳說》第一集：一隻熊貓走在木柵街上'],
     tall: true,
@@ -48,7 +51,7 @@ const categories: Category[] = [
     suit: '同一件事，你已經對客人講了一百遍。',
     offers: [
       { name: '知識講解長片', spec: '3–4 分鐘，橫式 16:9，講師主講加圖卡', points: 200 },
-      { name: '講解短片', spec: '60 秒，直式 9:16，一支講一個重點', points: 50 },
+      { name: '講解短片', spec: '45–60 秒，直式 9:16，一支講一個重點', points: 50 },
     ],
     includes: '講稿、講師（AI 主播，或照本人做）、圖卡、剪接、字幕、兩次修改。',
     img: ['xz_chart.jpg', '星智見聞：全球手機出貨量圖解'],
@@ -58,16 +61,17 @@ const categories: Category[] = [
     id: 'product',
     name: 'AI 產品動態影片',
     suit: '手上只有產品照，貼文沒人停下來看。',
-    offers: [{ name: '15 秒產品動態影片', spec: '15–20 秒，產品照片做成會動的畫面', points: 40 }],
+    offers: [{ name: '產品動態影片', spec: '10–15 秒，產品照片做成會動的畫面', points: 40 }],
     includes: 'AI 生成動態畫面、剪接、配樂、兩次修改。產品外觀以你的實品照片為準。',
+    link: ['介紹產品，要多少錢、怎麼做', '/guides/product-video/'],
   },
   {
     id: 'mv',
     name: '原創 MV',
     suit: '有一個故事，或有一首歌，想讓人聽完還記得。',
     offers: [
-      { name: '原創 MV', spec: '3–4 分鐘，含一首原創歌', points: 600, from: true },
-      { name: '自備歌曲 MV', spec: '3–4 分鐘，歌你帶來', points: 480, from: true },
+      { name: '原創 MV', spec: '3–4 分鐘，含一首原創歌（未稅）', price: 60000, from: true },
+      { name: '自備歌曲 MV', spec: '3–4 分鐘，歌你帶來（未稅）', price: 48000, from: true },
     ],
     includes: '歌詞與劇本、原創歌（自備歌曲的不含）、選角與場景、AI 生成畫面、導戲與剪接、歌詞字幕、兩次修改。',
     img: ['mv_bigai.jpg', '〈筆蓋〉MV：兩人坐在海邊長椅上看夕陽'],
@@ -77,18 +81,18 @@ const categories: Category[] = [
 
 const terms = [
   { title: '聊 30 分鐘', body: '不收費。你講，我們找出這支片要講的那一件事。' },
-  { title: '看劇本與點數', body: '你同意才開工。「起」的類別，這時候給你確定的點數。' },
+  { title: '看劇本與報價', body: '你同意才開工。「起」的類別，這時候給你確定的報價。' },
   { title: '7 個工作天交片', body: '腳本確認後起算，含兩次修改。MV 的交期另外告訴你。' },
 ];
 
 const faqs = [
   { q: '1 點是多少錢？', a: `1 點＝${POINT} 元，未稅。例如 1 分鐘短劇 120 點，就是 12,000 元（未稅）。` },
-  { q: '為什麼用點數算？', a: '每一種影片要花的功夫不一樣，用點數可以放在一起比。長期合作的客人每個月有固定的點數，當月想做哪幾種片，自己搭配。只做一支也可以，照點數換算。' },
-  { q: '「起」是什麼意思？', a: '是最基本的情況：一個故事、兩到三個主要角色。角色、場景、造型變多，或片子更長，點數會往上。我們先看需求，再給你劇本和確定的點數，你同意才開工。' },
-  { q: '長期合作怎麼算？', a: '每月固定做幾支，角色和風格可以一直沿用，另有方案。加 LINE 告訴我們你每個月想發幾支，我們當天回覆。' },
+  { q: '為什麼用點數算？', a: '點數是給企業客人用的。每一種影片要花的功夫不一樣，用點數可以放在一起比。長期合作的客人每個月有固定的點數，當月想做哪幾種片，自己搭配。只做一支也可以，照點數換算。婚禮影片和原創 MV 是客製化，直接報價錢。' },
+  { q: '「起」是什麼意思？', a: '是最基本的情況：一個故事、兩到三個主要角色。角色、場景、造型變多，或片子更長，價格會往上。我們先看需求，再給你劇本和確定的報價，你同意才開工。' },
+  { q: '長期合作怎麼算？', a: '每月固定做幾支，角色和風格可以一直沿用，長約客戶有優惠。加 LINE 告訴我們你每個月想發幾支，我們當天回覆。' },
   { q: '這裡沒列到的影片可以做嗎？', a: '可以。廣告影片、系列劇、更長的片，我們依需求報價。' },
   { q: '可以改幾次？', a: '交片後可以修改兩次，範圍是字幕、配樂、剪輯節奏。改故事方向或腳本，另行報價。' },
-  { q: '影片可以用多久？', a: '款項付清後可以永久使用。我們交 mp4、字幕檔和縮圖。' },
+  { q: '影片可以用多久？可以投廣告嗎？', a: '款項付清後可以永久使用，也可以拿去投廣告，不另外收費。我們交 mp4、字幕檔和縮圖。' },
 ];
 
 const faqLd = {
@@ -101,8 +105,8 @@ const arrow = 'M5 12h14M13 6l6 6-6 6';
 ---
 
 <Layout
-  title="AI 影片類別與費用｜婚禮、短劇、知識講解、產品影片、MV 各要幾點｜星智未來"
-  description="星智未來的 AI 影片照類別用點數計算，1 點＝100 元（未稅）：1 分鐘短劇 120 點、知識講解長片 200 點、講解短片 50 點、15 秒產品動態影片 40 點、婚禮故事片 250 點起、原創 MV 600 點起。腳本確認後 7 個工作天交片，含兩次修改。"
+  title="AI 影片類別與費用｜短劇、知識講解、產品影片、婚禮、MV 多少錢｜星智未來"
+  description="星智未來的 AI 影片：企業影片用點數計算，1 點＝100 元（未稅）：1 分鐘短劇 120 點、知識講解長片 200 點、講解短片 50 點、產品動態影片 40 點。婚禮故事片 NT$25,000 起、原創 MV NT$60,000 起。腳本確認後 7 個工作天交片，含兩次修改。"
   image="/images/works/sv_church.jpg"
   keywords="AI 影片 費用, AI 影片製作 價格, AI 短劇 價格, AI 婚禮影片 費用, AI 講解影片 價格, AI MV 製作 價格, AI 影片製作公司"
 >
@@ -114,7 +118,7 @@ const arrow = 'M5 12h14M13 6l6 6-6 6';
       <div class="max-w-4xl mx-auto px-4 text-center">
         <p class="kicker">AI 影片製作｜類別與點數</p>
         <h1 class="text-4xl md:text-6xl font-bold leading-tight text-text-primary">你想做哪一種影片？</h1>
-        <p class="mt-6 text-xl md:text-2xl leading-[1.8] text-balance text-text-primary">我們照類別用點數計算，每一種要幾點，都寫在下面。</p>
+        <p class="mt-6 text-xl md:text-2xl leading-[1.8] text-balance text-text-primary">企業影片用點數計算，婚禮和原創 MV 直接報價錢，都寫在下面。</p>
         <p class="mt-6 inline-block gold-box px-6 py-3 rounded-xl text-lg md:text-xl text-text-primary">1 點＝{POINT} 元（未稅）</p>
         <nav class="mt-10 flex flex-wrap justify-center gap-3" aria-label="影片類別">
           {categories.map(c => (
@@ -144,7 +148,7 @@ const arrow = 'M5 12h14M13 6l6 6-6 6';
                     <span class="block mt-1 text-lg text-text-primary">{o.spec}</span>
                   </dt>
                   <dd class="flex-shrink-0 text-right text-3xl md:text-4xl font-bold text-primary tabular-nums whitespace-nowrap">
-                    {o.points}<span class="ml-1 text-xl font-semibold">點{o.from ? '起' : ''}</span>
+                    {o.price ? <span class="mr-1 text-xl font-semibold">NT$</span> : null}{o.price ? o.price.toLocaleString('en-US') : o.points}<span class="ml-1 text-xl font-semibold">{o.price ? '' : '點'}{o.from ? '起' : ''}</span>
                   </dd>
                 </div>
               ))}
@@ -182,7 +186,7 @@ const arrow = 'M5 12h14M13 6l6 6-6 6';
           ))}
         </ol>
         <p class="mt-8 gold-box p-6 rounded-2xl text-left text-lg md:text-xl leading-[1.8] text-text-primary">
-          <b class="text-primary">每個月固定要發片？</b>長期合作另有方案，角色和風格可以一直沿用。加 LINE 告訴我們你每個月想發幾支。
+          <b class="text-primary">每個月固定要發片？</b>長約客戶有優惠，角色和風格可以一直沿用。加 LINE 告訴我們你每個月想發幾支。
         </p>
       </div>
     </section>
@@ -202,7 +206,7 @@ const arrow = 'M5 12h14M13 6l6 6-6 6';
       </div>
     </section>
 
-    <LineCta title="先講你的故事，我們告訴你要幾點" />
+    <LineCta title="先講你的故事，我們告訴你要多少錢" />
   </main>
   <Footer />
 </Layout>

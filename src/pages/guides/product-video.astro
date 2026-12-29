@@ -1,0 +1,196 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import LineButton from '../../components/LineButton.astro';
+
+// 問答文章：給要介紹產品的老闆（Ray 12-29 定稿，草稿在 docs/問答文章/01_產品介紹影片_草稿v3.html）。
+// 一頁只對一種人說話：婚禮、MV 只放卡片。企業用點數，婚禮和 MV 直接寫金額。長約優惠不寫折數。
+const url = 'https://aidream.com.tw/guides/product-video/';
+const title = '用 1–2 分鐘 AI 影片介紹產品，要多少錢？';
+
+const prices = [
+  { want: '讓產品照動起來', kind: '產品動態，10–15 秒', points: 40 },
+  { want: '把一個重點講清楚', kind: '講解短片，45–60 秒', points: 50 },
+  { want: '用故事讓人記住你', kind: 'AI 短劇，1 分鐘', points: 120 },
+  { want: '故事長一點', kind: 'AI 短劇，2 分鐘', points: 240 },
+  { want: '完整介紹產品或課程', kind: '講解長片，3–4 分鐘', points: 200 },
+];
+
+const cards = [
+  { href: '/services/wedding/', img: 'ss_white.jpg', alt: '《三生嫁衣》：白紗下的她笑了', pos: 'object-center', name: '婚禮影片', body: '送給新人的特製版祝福', price: '25,000 元起（未稅）' },
+  { href: '/services/mv/', img: 'mv_bigai.jpg', alt: '〈筆蓋〉MV：兩人坐在海邊長椅上看夕陽', pos: 'object-left', name: '原創 MV', body: '照你的故事寫一首歌', price: '60,000 元起（未稅）' },
+];
+
+interface Faq { q: string; a: string; body?: string; points?: [string, string][]; links?: [string, string][] }
+const law = 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=';
+const faqs: Faq[] = [
+  {
+    q: '拍了影片，真的會有效果嗎？',
+    a: '業績我們不能保證，我們能保證的是影片的質感。',
+    body: '客人還沒見到你，先看到影片。他看到的質感，就是你們公司的質感。',
+    points: [
+      ['有用的時候', '客人真的有這個困擾，只是還不知道你，或不放心你。'],
+      ['沒用的時候', '產品沒人需要，或看完不知道要去哪裡問、問了沒人回。'],
+      ['怎麼知道有沒有效', '不要只看觀看數，要看有幾個人因此來問你。先拍一支，問每個新客人「你是怎麼知道我們的」，再決定要不要拍下一支。'],
+    ],
+  },
+  {
+    q: '為什麼每一家報價差這麼多？',
+    a: '因為做的事不一樣，價錢差在三個地方。',
+    points: [
+      ['有沒有腳本', '先想好要說什麼，再決定每一個畫面。'],
+      ['有幾個人、幾個場景', '同一個人在每一顆鏡頭都要長得一樣。'],
+      ['有沒有人把關', 'AI 會畫錯手指、文字、產品形狀，要有人看，不對就重做。'],
+    ],
+  },
+  {
+    q: '短片應該怎麼介紹產品？',
+    a: '一支只講一件事，從客人的困擾開始。',
+    body: '例如一家搬家公司：客人一想到搬家就像要去打仗。師傅到了，說「您先休息就好」。搬完，一家人坐下來吃晚餐。',
+    links: [['看劇情版', 'https://youtube.com/shorts/jQCWOH7mh1U'], ['看 30 秒服務版', 'https://youtube.com/shorts/BLnlpNoc34s']],
+  },
+  {
+    q: '拍一支就好，還是拍成連續劇？',
+    a: '故事類建議拍成品牌連續劇。客人記住的，是一直出現的人。',
+    points: [
+      ['角色會累積', '同一個老闆、同一家店，看的人會慢慢認識你。'],
+      ['題材用不完', '一集講一個客人的問題。'],
+      ['可以先試', '從第一集開始。每個月固定做幾集，長約有優惠。'],
+    ],
+  },
+  {
+    q: '我要準備什麼？',
+    a: '三樣就可以開始。',
+    points: [
+      ['產品照片', '正面、側面、背面，加一張拿在手上的。手機拍就可以。'],
+      ['產品資料', '規格、用法、價格，和不能說錯的地方。'],
+      ['一個問題', '客人最常問你的那一題，就是第一支片的題目。'],
+    ],
+  },
+  {
+    q: '產品和人，會像嗎？',
+    a: '外觀照實品照片做，人照本人做。',
+    points: [
+      ['AI 容易出錯的', '包裝小字、複雜的按鍵、很細的零件。'],
+      ['我們的做法', '重要的文字用後製加，一定要準的特寫用你的實品照片。'],
+    ],
+  },
+  {
+    q: 'AI 影片和找人實拍，怎麼選？',
+    a: '要證明真的有這件事，用實拍。要講拍不到的故事，用 AI。',
+    body: '客人見證、師傅手藝適合實拍；客人的困擾、產品的原理適合 AI。也可以放在同一支片裡。不要用 AI 做假的見證，或假的使用前後對比。',
+  },
+  {
+    q: '美容、保養、食品，哪些話不能說？',
+    a: '不能說有醫療效果，也不能誇大。字幕和畫面上的字都算。',
+    body: '美容、按摩服務只是暗示醫療也算。寫腳本時，我們會先挑出有疑慮的字給你看。我們不是律師，拿不準的請問當地衛生局。',
+    links: [
+      ['保養品：化粧品衛生安全管理法第 10 條', `${law}L0030013&flno=10`],
+      ['食品：食品安全衛生管理法第 28 條', `${law}L0040001&flno=28`],
+      ['美容、按摩：醫療法第 84 條', `${law}L0020021&flno=84`],
+      ['醫療法第 87 條', `${law}L0020021&flno=87`],
+    ],
+  },
+  {
+    q: '怎麼合作？可以改幾次？可以投廣告嗎？',
+    a: '先聊 30 分鐘，不收費。你看過劇本和報價，同意才開工。',
+    points: [
+      ['交片', '腳本確認後 7 個工作天。'],
+      ['修改', '兩次，範圍是字幕、配樂、剪輯節奏。改故事或腳本另外報價。'],
+      ['使用', '款項付清後永久使用，可以投廣告，不另外收費。'],
+    ],
+  },
+];
+
+const answer = (f: Faq) => [f.a, f.body, ...(f.points ?? []).map(([k, v]) => `${k}：${v}`)].filter(Boolean).join(' ');
+const priceText = prices.map(p => `${p.kind} ${p.points} 點`).join('；');
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  url,
+  mainEntity: [
+    { q: title, text: `${priceText}。1 點＝100 元（未稅），例如 1 分鐘短劇 120 點，就是 12,000 元。都含兩次修改，腳本確認後 7 個工作天交片。長約客戶有優惠。` },
+    ...faqs.map(f => ({ q: f.q, text: answer(f) })),
+  ].map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.text } })),
+};
+---
+
+<Layout
+  title="用 1–2 分鐘 AI 影片介紹產品，要多少錢？｜星智未來"
+  description="產品動態影片 40 點、講解短片 50 點、1 分鐘 AI 短劇 120 點、2 分鐘 240 點，1 點＝100 元（未稅）。會不會有效果、要準備什麼、像不像、能不能投廣告，一次回答。腳本確認後 7 個工作天交片，含兩次修改。"
+  image="/images/works/laifu_gun.jpg"
+  keywords="AI 影片 介紹產品, 產品影片 費用, AI 產品影片, AI 影片行銷公司, AI 影片 多少錢, 品牌連續劇, 企業形象影片"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  <Header />
+  <main class="pt-16 md:pt-20 bg-bg-secondary">
+    <article class="max-w-3xl mx-auto px-4 py-12 md:py-20 text-text-primary">
+      <p class="text-lg font-semibold text-primary">給要介紹產品的老闆</p>
+      <h1 class="mt-2 text-3xl md:text-5xl font-bold leading-snug"><span class="inline-block">用 1–2 分鐘 AI 影片</span><span class="inline-block">介紹產品，要多少錢？</span></h1>
+      <p class="mt-6 text-xl md:text-2xl font-bold leading-[1.7]">讓東西動起來，是寫好一個字。<br />讓東西動起來有意義，是寫成一首詩，或一個故事。</p>
+
+      <dl class="mt-8 px-5 md:px-7 rounded-2xl bg-bg-primary border-2 border-primary divide-y divide-border">
+        {prices.map(p => (
+          <div class="flex items-center justify-between gap-4 py-4">
+            <dt>
+              <span class="block text-xl font-bold">{p.want}</span>
+              <span class="block mt-0.5 text-lg">{p.kind}</span>
+            </dt>
+            <dd class="flex-shrink-0 text-3xl font-bold text-primary tabular-nums whitespace-nowrap">{p.points}<span class="ml-1 text-xl">點</span></dd>
+          </div>
+        ))}
+      </dl>
+      <p class="gold-box mt-5 p-5 rounded-xl text-lg leading-[1.7]"><b class="block text-2xl text-primary">長約客戶有優惠</b>每個月固定做幾支，點數可以自己搭配不同的影片。</p>
+      <p class="mt-5 text-lg leading-[1.8]">1 點＝100 元（未稅）。例如 1 分鐘短劇 120 點，就是 12,000 元。都含兩次修改，腳本確認後 7 個工作天交片。<a href="/services/video/pricing/" class="text-primary underline underline-offset-4">看每一類包含什麼</a></p>
+      <LineButton label="加 LINE，說說你的產品">傳一張產品照，和客人最常問的那一題。<br />先聊 30 分鐘，不收費。</LineButton>
+
+      <h2 class="mt-16 text-2xl md:text-3xl font-bold">不是產品？這兩種是客製化</h2>
+      <div class="mt-6 grid sm:grid-cols-2 gap-5">
+        {cards.map(c => (
+          <a href={c.href} class="group block rounded-2xl overflow-hidden bg-bg-primary border-2 border-primary hover:shadow-lg transition-shadow">
+            <img src={`/images/works/${c.img}`} alt={c.alt} loading="lazy" class={`w-full aspect-video object-cover ${c.pos}`} />
+            <div class="p-5">
+              <p class="text-2xl font-bold">{c.name}</p>
+              <p class="mt-1 text-lg">{c.body}</p>
+              <p class="mt-2 text-xl md:text-2xl font-bold text-primary tabular-nums">{c.price}</p>
+              <span class="mt-4 inline-block px-5 py-2 rounded-full bg-primary group-hover:bg-primary-dark text-white text-lg font-semibold transition-colors">看作品 →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <h2 class="mt-16 mb-4 text-2xl md:text-3xl font-bold">想多知道一點，點開來看</h2>
+      <div class="divide-y divide-border border-y border-border">
+        {faqs.map(f => (
+          <details class="group py-5">
+            <summary class="flex justify-between items-center gap-4 cursor-pointer list-none text-xl font-semibold">
+              {f.q}
+              <span class="text-primary text-2xl leading-none transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-4 text-xl font-bold leading-[1.7] text-primary-dark dark:text-gold">{f.a}</p>
+            {f.body && <p class="mt-3 text-lg leading-[1.8]">{f.body}</p>}
+            {f.points && (
+              <ul class="mt-3 space-y-2 text-lg leading-[1.8]">
+                {f.points.map(([k, v]) => <li class="flex gap-3"><span class="mt-3 w-2 h-2 rounded-full bg-primary flex-shrink-0"></span><span><b>{k}：</b>{v}</span></li>)}
+              </ul>
+            )}
+            {f.links && (
+              <ul class="mt-3 space-y-2 text-lg">
+                {f.links.map(([t, u]) => <li><a href={u} target="_blank" rel="noopener" class="text-primary underline underline-offset-4">{t}</a></li>)}
+              </ul>
+            )}
+          </details>
+        ))}
+      </div>
+    </article>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .gold-box {
+    background: rgba(198, 165, 101, 0.16);
+    border-left: 4px solid var(--color-gold);
+  }
+</style>
